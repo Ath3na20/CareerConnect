@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Internships | CareerConnect</title>
+  <link rel="stylesheet" href="/static/internships/css/company.css">
+  <link rel="stylesheet" href="/static/internships/css/my_internships.css">
+</head>
+<body class="company">
+  <!-- P17: static example for the first deliverable. Icons are defined only once. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><path d="M4 7H20Q22 7 22 9V19Q22 21 20 21H4Q2 21 2 19V9Q2 7 4 7Z M8 7V5Q8 3 10 3H14Q16 3 16 5V7M2 12Q12 16 22 12M12 12V15"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><path d="M15 21V19Q15 15 11 15H6Q2 15 2 19V21M8.5 11A4 4 0 1 0 8.5 3A4 4 0 0 0 8.5 11M16 3.5Q22 7 16 10.5M18 15Q22 16 22 19V21"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><path d="M4 21V3H15V21M15 8H21V21M2 21H22M8 7H11M8 11H11M8 15H11M18 12V13M18 16V17"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="M4 16 17 3Q18 2 19 3L21 5Q22 6 21 7L8 20 3 21ZM15 5 19 9"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10C20 15 12 22 12 22S4 15 4 10A8 8 0 0 1 20 10ZM15 10A3 3 0 1 0 9 10A3 3 0 1 0 15 10"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9 12 15 18 9"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="M6 6 1 12 6 18M18 6 23 12 18 18M15 4 9 20"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 10 19 4V19L3 14ZM6 15 8 21H12L10 16M22 10V13"/></symbol>
+    <symbol id="logout" viewBox="0 0 24 24"><path d="M10 3H4V21H10M9 12H22M17 7 22 12 17 17"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6H21M9 6V3H15V6M5 6L6 21H18L19 6M10 10V17M14 10V17"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M3 21L6 9L18 3L21 6L15 18ZM3 21L10 14M18 3L21 6"/><circle cx="11" cy="13" r="2"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 21H21M5 17V12H8V17ZM11 17V7H14V17ZM17 17V3H20V17Z"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 68 42" aria-hidden="true">
+          <path d="M31 8a15 15 0 1 0 1 25L44 20M37 34a15 15 0 1 0-1-25L24 22"/>
+        </svg>
+        <span>Career<span>Connect</span></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/internships/">Find Internships</a>
+        <a class="selected" href="/company/dashboard/">For Employers</a>
+        <a href="/about/">About Us</a>
+      </nav>
+      <details class="account">
+        <summary aria-label="Account menu"><span class="avatar">BS</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div class="menu">
+          <a href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
+          <form action="/accounts/logout/" method="post">
+            <button type="submit" disabled title="Static preview"><svg class="icon" aria-hidden="true"><use href="#logout"/></svg> Log Out</button>
+          </form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel sidebar">
+      <div class="identity">
+        <span class="leaf" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#356b53" d="M5 34C4 15 14 6 36 4Q33 34 9 33L27 14Z"/><path stroke="#173c30" stroke-width="2" d="M4 37L24 16"/></svg></span>
+        <div><strong>Bloom Studio</strong><small>Employer Account</small></div>
+      </div>
+      <nav aria-label="Company">
+        <a href="/company/dashboard/"><svg class="icon" aria-hidden="true"><use href="#home"/></svg> Dashboard</a>
+        <a class="selected" href="/company/internships/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#case"/></svg> My Internships</a>
+        <a href="/company/dashboard/#recent"><svg class="icon" aria-hidden="true"><use href="#users"/></svg> Applicants</a>
+        <a href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="welcome">
+        <div>
+          <h1>My Internships</h1>
+          <p>Manage your postings and choose which positions are open for applications.</p>
+        </div>
+        <a class="button" href="/company/internships/create/"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> Post an Internship</a>
+      </div>
+
+      <section class="panel listings" aria-label="Bloom Studio internships">
+        <div class="list-tools">
+          <div class="filters" role="radiogroup" aria-label="Filter by status">
+            <label><input type="radio" name="status" value="all" checked>All postings</label>
+            <label><input type="radio" name="status" value="active">Active</label>
+            <label><input type="radio" name="status" value="inactive">Inactive</label>
+            <label><input type="radio" name="status" value="expired">Expired</label>
+          </div>
+          <span class="summary">6 postings · 24 applications</span>
+        </div>
+        <div class="job-line headings" aria-hidden="true">
+          <span>Position</span><span>Deadline</span><span>Applications</span>
+          <span>Status</span><span>Actions</span>
+        </div>
+        <!-- The switches demonstrate a change of availability in this mockup only. -->
+
+        <article class="job-line job" aria-labelledby="job-1">
+          <div class="job-title">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#speaker"/></svg></span>
+            <div class="position">
+              <h2 id="job-1">Digital Marketing Intern</h2>
+              <small><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Athens · Hybrid</small>
+            </div>
+          </div>
+          <time datetime="2027-01-22"><span>Deadline </span>Jan 22, 2027</time>
+          <a class="applications" href="/company/internships/1/applicants/" aria-label="View 10 applications for Digital Marketing Intern">
+            <strong>10</strong> View applicants
+          </a>
+          <div class="job-status">
+            <label class="availability">
+              <input type="checkbox" role="switch" aria-label="Accept applications for Digital Marketing Intern" checked>
+              <span class="on">Active</span><span class="off">Inactive</span>
+            </label>
+          </div>
+          <div class="actions">
+            <a href="/company/internships/1/edit/" aria-label="Edit Digital Marketing Intern"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg> Edit</a>
+            <a href="/company/internships/1/delete/" aria-label="Delete Digital Marketing Intern" title="Delete Digital Marketing Intern"><svg class="icon" aria-hidden="true"><use href="#trash"/></svg></a>
+          </div>
+        </article>
+
+        <article class="job-line job" aria-labelledby="job-2">
+          <div class="job-title">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#code"/></svg></span>
+            <div class="position">
+              <h2 id="job-2">Web Developer Intern</h2>
+              <small><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Thessaloniki · Remote</small>
+            </div>
+          </div>
+          <time datetime="2027-02-05"><span>Deadline </span>Feb 5, 2027</time>
+          <a class="applications" href="/company/internships/2/applicants/" aria-label="View 6 applications for Web Developer Intern">
+            <strong>6</strong> View applicants
+          </a>
+          <div class="job-status">
+            <label class="availability">
+              <input type="checkbox" role="switch" aria-label="Accept applications for Web Developer Intern" checked>
+              <span class="on">Active</span><span class="off">Inactive</span>
+            </label>
+          </div>
+          <div class="actions">
+            <a href="/company/internships/2/edit/" aria-label="Edit Web Developer Intern"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg> Edit</a>
+            <a href="/company/internships/2/delete/" aria-label="Delete Web Developer Intern" title="Delete Web Developer Intern"><svg class="icon" aria-hidden="true"><use href="#trash"/></svg></a>
+          </div>
+        </article>
+
+        <article class="job-line job" aria-labelledby="job-3">
+          <div class="job-title">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#users"/></svg></span>
+            <div class="position">
+              <h2 id="job-3">HR Intern</h2>
+              <small><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Athens · On-site</small>
+            </div>
+          </div>
+          <time datetime="2027-01-31"><span>Deadline </span>Jan 31, 2027</time>
+          <a class="applications" href="/company/internships/3/applicants/" aria-label="View 4 applications for HR Intern">
+            <strong>4</strong> View applicants
+          </a>
+          <div class="job-status">
+            <label class="availability">
+              <input type="checkbox" role="switch" aria-label="Accept applications for HR Intern" checked>
+              <span class="on">Active</span><span class="off">Inactive</span>
+            </label>
+          </div>
+          <div class="actions">
+            <a href="/company/internships/3/edit/" aria-label="Edit HR Intern"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg> Edit</a>
+            <a href="/company/internships/3/delete/" aria-label="Delete HR Intern" title="Delete HR Intern"><svg class="icon" aria-hidden="true"><use href="#trash"/></svg></a>
+          </div>
+        </article>
+
+        <article class="job-line job" aria-labelledby="job-4">
+          <div class="job-title">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#pen"/></svg></span>
+            <div class="position">
+              <h2 id="job-4">Graphic Design Intern</h2>
+              <small><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Athens · Hybrid</small>
+            </div>
+          </div>
+          <time datetime="2027-01-15"><span>Deadline </span>Jan 15, 2027</time>
+          <a class="applications" href="/company/internships/4/applicants/" aria-label="View 2 applications for Graphic Design Intern">
+            <strong>2</strong> View applicants
+          </a>
+          <div class="job-status">
+            <label class="availability">
+              <input type="checkbox" role="switch" aria-label="Accept applications for Graphic Design Intern">
+              <span class="on">Active</span><span class="off">Inactive</span>
+            </label>
+          </div>
+          <div class="actions">
+            <a href="/company/internships/4/edit/" aria-label="Edit Graphic Design Intern"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg> Edit</a>
+            <a href="/company/internships/4/delete/" aria-label="Delete Graphic Design Intern" title="Delete Graphic Design Intern"><svg class="icon" aria-hidden="true"><use href="#trash"/></svg></a>
+          </div>
+        </article>
+
+        <article class="job-line job" aria-labelledby="job-5">
+          <div class="job-title">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#case"/></svg></span>
+            <div class="position">
+              <h2 id="job-5">Finance Intern</h2>
+              <small><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Piraeus · On-site</small>
+            </div>
+          </div>
+          <time datetime="2027-02-12"><span>Deadline </span>Feb 12, 2027</time>
+          <a class="applications" href="/company/internships/5/applicants/" aria-label="View 0 applications for Finance Intern">
+            <strong>0</strong> View applicants
+          </a>
+          <div class="job-status">
+            <label class="availability">
+              <input type="checkbox" role="switch" aria-label="Accept applications for Finance Intern">
+              <span class="on">Active</span><span class="off">Inactive</span>
+            </label>
+          </div>
+          <div class="actions">
+            <a href="/company/internships/5/edit/" aria-label="Edit Finance Intern"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg> Edit</a>
+            <a href="/company/internships/5/delete/" aria-label="Delete Finance Intern" title="Delete Finance Intern"><svg class="icon" aria-hidden="true"><use href="#trash"/></svg></a>
+          </div>
+        </article>
+
+        <article class="job-line job" aria-labelledby="job-6">
+          <div class="job-title">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#bars"/></svg></span>
+            <div class="position">
+              <h2 id="job-6">Data Analyst Intern</h2>
+              <small><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Athens · Remote</small>
+            </div>
+          </div>
+          <time datetime="2026-11-30"><span>Deadline </span>Nov 30, 2026</time>
+          <a class="applications" href="/company/internships/6/applicants/" aria-label="View 2 applications for Data Analyst Intern">
+            <strong>2</strong> View applicants
+          </a>
+          <div class="job-status">
+            <span class="badge expired">Expired</span>
+          </div>
+          <div class="actions">
+            <a href="/company/internships/6/edit/" aria-label="Edit Data Analyst Intern"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg> Edit</a>
+            <a href="/company/internships/6/delete/" aria-label="Delete Data Analyst Intern" title="Delete Data Analyst Intern"><svg class="icon" aria-hidden="true"><use href="#trash"/></svg></a>
+          </div>
+        </article>
+        <p class="no-results">No postings match this filter. Select All postings to see every position.</p>
+      </section>
+      <p class="note">Inactive and expired postings no longer accept new applications. You can still review previous applicants.</p>
+    </main>
+  </div>
+</body>
+</html>

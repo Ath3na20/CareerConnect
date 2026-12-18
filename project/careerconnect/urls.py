@@ -16,7 +16,22 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-
+from django.views.generic import TemplateView
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path(
+        "company/dashboard/",
+        TemplateView.as_view(
+            template_name="internships/company/dashboard.html"
+        ),
+        name="company_dashboard",
+    ),
+    path(
+        "company/internships/",
+        TemplateView.as_view(
+            template_name="internships/company/my_internships.html"
+        ),
+        name="my_internships",
+    ),
+
 ]

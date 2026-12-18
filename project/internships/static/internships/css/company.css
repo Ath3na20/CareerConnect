@@ -1,0 +1,177 @@
+/* CareerConnect · Company Portal */
+.company {
+  --ink: #172923;
+  --text: #43544e;
+  --pine: #255d47;
+  --sage: #e4ede2;
+  --border: #dfe5df;
+  --paper: #fff;
+  --space: clamp(16px, 1.5vw, 26px);
+  margin: 0;
+  color: var(--ink);
+  background: radial-gradient(ellipse 42% 42% at 105% -5%, #dae6d8 78%, transparent 78.3%),
+              radial-gradient(ellipse 32% 24% at 0% 115%, #dce5d8 85%, transparent 85.4%), #f8f7f3;
+  min-height: 100vh;
+  font: 16px/1.45 Inter, "Segoe UI", Arial, sans-serif;
+}
+.company * { box-sizing: border-box; }
+.company a { color: inherit; text-decoration: none; }
+.company :focus-visible { outline: 3px solid #458169; outline-offset: 3px; }
+.company h1, .company h2, .company p { margin: 0; }
+.company h1 { font-size: clamp(27px, 2.4vw, 39px); line-height: 1.2; letter-spacing: -.04em; }
+.company h1 span { font-size: .79em; }
+.company h2 { font-size: clamp(19px, 1.5vw, 25px); letter-spacing: -.035em; line-height: 1.25; }
+.company p, .company small { color: var(--text); }
+.company small { display: block; font-size: 14px; }
+.company .icon { width: 21px; height: 21px; fill: none; stroke: currentColor;
+  stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; flex: none; }
+
+/* Navigation and employer menu */
+.top { background: white; border-bottom: 1px solid var(--border); }
+.top-inner, .layout { max-width: 1610px; margin: auto; }
+.top-inner, .brand, .top nav, .account summary, .menu a, .menu button, .identity,
+.sidebar nav a, .welcome, .button, .metric, .section-top, .section-top a, .posting,
+.position small, .count { display: flex; align-items: center; gap: 12px; }
+.top-inner { min-height: 79px; justify-content: space-between; padding: 0 3vw; }
+.brand { font-size: clamp(25px, 2.05vw, 35px); letter-spacing: -.05em; font-weight: 750; gap: 9px; }
+.brand svg { width: 2em; fill: none; stroke: var(--pine); stroke-linecap: round; stroke-width: 7; }
+.brand span span { color: var(--pine); }
+.top nav a, .sidebar nav a, .menu a, .menu button { padding: 9px 16px; border-radius: 10px; }
+.company nav a:hover, .menu a:hover { background: #f0f5ef; }
+.company nav .selected { color: #143f30; font-weight: 600; background: var(--sage); }
+.account { position: relative; }
+.account summary { cursor: pointer; list-style: none; }
+.account summary::-webkit-details-marker { display: none; }
+.menu { position: absolute; z-index: 1; background: white; border-radius: 14px; width: 224px;
+  right: 0; top: 52px; border: 1px solid var(--border); padding: 8px; box-shadow: 0 8px 26px #173c3015; }
+.menu button { font: inherit; background: none; border: 0; }
+.avatar, .tile, .leaf, .view { display: inline-grid; place-items: center; flex: none;
+  background: var(--sage); color: var(--pine); }
+.avatar { width: 44px; height: 44px; font-weight: 600; border-radius: 50%; }
+.layout { display: grid; grid-template-columns: clamp(210px, 18vw, 282px) minmax(0, 1fr);
+  gap: clamp(18px, 2vw, 32px); padding: 28px 1.7vw 34px; }
+.panel { background: var(--paper); border: 1px solid var(--border); border-radius: 18px;
+  box-shadow: 0 3px 9px #1a402408; min-width: 0; }
+.sidebar { padding: 18px 12px; background: #ffffffc9; }
+.identity { padding: 2px 6px 21px; border-bottom: 1px solid var(--border); }
+.identity strong { font-size: 18px; letter-spacing: -.03em; }
+.leaf { width: 51px; height: 51px; border-radius: 14px; }
+.leaf svg { width: 68%; }
+.sidebar nav { margin-top: 21px; display: grid; gap: 7px; }
+.sidebar nav a { padding: 12px; gap: 16px; }
+
+/* Welcome area and summary cards */
+.company main { display: grid; gap: var(--space); grid-template-columns: minmax(0, 1fr); }
+.welcome, .section-top { justify-content: space-between; }
+.welcome { padding: 5px 5px 3px; }
+.welcome p { margin-top: 5px; font-size: 17px; }
+.company .button { background: var(--pine); color: white; font-weight: 600; padding: 12px 21px;
+  border-radius: 11px; justify-content: center; white-space: nowrap; border: 1px solid var(--pine); }
+.company .outline { color: var(--pine); background: white; font-size: 15px; padding: 9px; margin-top: auto; }
+.company .button:hover { background: #123e2d; color: white; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.metric { padding: 19px clamp(12px, 1.25vw, 23px); gap: 1vw; }
+.metric strong { font-size: 31px; line-height: 1.18; letter-spacing: -.04em; }
+.tile { width: 45px; height: 45px; border-radius: 12px; }
+.metric .tile { width: clamp(41px, 4vw, 61px); height: clamp(41px, 4vw, 61px); border-radius: 15px; }
+.metric .icon { width: 53%; height: 53%; }
+.metric small { font-size: clamp(13px, 1.05vw, 16px); }
+
+/* Active internships and company profile */
+.middle { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(294px, 1fr); gap: var(--space); }
+.section { padding: 19px 22px 12px; }
+.section-top { margin-bottom: 13px; }
+.section-top a { color: var(--pine); font-weight: 500; gap: 7px; font-size: 15px; }
+.section-top a:hover { text-decoration: underline; }
+.section-top .icon, .count .icon { width: 18px; }
+.posting { min-height: 79px; padding: 10px 3px; border-top: 1px solid var(--border); }
+.posting:hover, .company tbody tr:hover { background: #f6f9f4; }
+.position { margin-right: auto; }
+.position strong { letter-spacing: -.02em; }
+.position small { gap: 6px; margin-top: 2px; }
+.position .icon { width: 15px; height: 15px; }
+.count { width: 140px; justify-content: space-between; padding-left: 6px; font-size: 14px; }
+.badge { display: inline-block; font-size: 13px; padding: 4px 13px; border-radius: 20px; font-weight: 500; }
+.active, .accepted { color: #19533b; background: #e4f1e4; }
+.pending { color: #784b0c; background: #fdf1d9; }
+.rejected { color: #8e3b39; background: #f9e9e5; }
+.profile { padding: 15px 17px 17px; display: flex; flex-direction: column; }
+.cover { height: 76px; border-radius: 12px; background:
+  radial-gradient(ellipse 43% 180% at 91% 133%, #294b39 52%, transparent 53%),
+  radial-gradient(ellipse 37% 190% at 66% 135%, #799b85 55%, transparent 56%),
+  radial-gradient(ellipse 55% 240% at 100% 145%, #adc3a9 72%, transparent 73%),
+  linear-gradient(125deg,#d9e7da,#f1eddf); }
+.profile .identity { border: 0; padding: 0; margin: -4px 0 0 3px; }
+.profile .identity div { padding-top: 11px; }
+.profile .leaf { box-shadow: 0 0 0 6px white; }
+.profile p { margin: 13px 3px 16px; font-size: 15px; }
+
+/* Recent applicants */
+.scroll { overflow-x: auto; }
+.company table { border-collapse: collapse; width: 100%; text-align: left; font-size: 15px; white-space: nowrap; }
+.company th, .company td { padding: 8px 13px; font-weight: 400; }
+.company thead { background: #f3f5f2; font-size: 14px; }
+.company th:first-child { border-radius: 9px 0 0 9px; }
+.company th:last-child { border-radius: 0 9px 9px 0; }
+.company tbody th { font-weight: 600; }
+.company tr + tr { border-top: 1px solid var(--border); }
+.company table .avatar { width: 34px; height: 34px; margin-right: 12px; font-size: 13px; }
+.company tr:nth-child(even) .avatar { background: #eeeae0; color: #564b37; }
+.company .view { width: 36px; height: 32px; border-radius: 9px; border: 1px solid var(--border); background: white; }
+.company .view:hover { background: var(--sage); }
+
+/* Narrow screens */
+@media(max-width: 1250px) {
+  .layout { grid-template-columns: minmax(0,1fr); }
+  .sidebar { display: flex; align-items: center; padding: 10px 16px; justify-content: space-between; }
+  .sidebar nav { display: flex; margin-top: 0; }
+  .sidebar .identity { border: 0; padding: 0; }
+  .sidebar nav a { gap: 8px; font-size: 14px; }
+}
+@media(max-width: 960px) {
+  .sidebar .identity { display: none; }
+  .top-inner { flex-wrap: wrap; padding-block: 10px; }
+  .top nav { order: 3; width: 100%; justify-content: center; gap: 0; }
+  .top nav a { font-size: clamp(12px, 3.4vw, 15px); padding: 8px 2vw; }
+  .sidebar nav { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+  .middle { grid-template-columns: minmax(0, 1fr); }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric { gap: 13px; padding: 14px; }
+  .welcome { flex-wrap: wrap; }
+}
+@media(max-width: 690px) {
+  .top-inner { min-height: 68px; }
+  .brand { font-size: 22px; }
+  .account summary { gap: 4px; }
+  .layout { padding: 15px 12px; }
+  .sidebar { padding: 7px; }
+  .sidebar nav { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .sidebar nav a { font-size: 13px; padding: 8px; }
+  .sidebar .icon { width: 17px; }
+  .company h1 { font-size: clamp(21px, 6.25vw, 27px); }
+  .welcome p { font-size: 15px; }
+  .metrics { gap: 9px; }
+  .metric { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .metric strong { font-size: 25px; }
+  .section { padding: 15px 12px; }
+  .section-top { flex-wrap: wrap; gap: 5px; }
+  .posting { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+  .posting .tile { display: none; }
+  .position { grid-column: 1 / -1; }
+  .count { justify-self: end; }
+  .badge { justify-self: start; }
+}
+
+/* Stack each application on small screens. */
+@media(max-width: 860px) {
+  #recent thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #recent table, #recent tbody { display: block; white-space: normal; }
+  #recent tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 10px 0; }
+  #recent td, #recent th { padding: 3px; }
+  #recent th { grid-column: 1 / -1; display: flex; align-items: center; }
+  #recent td:nth-child(2) { grid-column: 1 / -1; }
+  #recent td:nth-child(3) { font-size: 13px; color: var(--text); }
+  #recent td:nth-child(4) { grid-row: 3; grid-column: 2; justify-self: end; }
+  #recent td:last-child { grid-row: 1; grid-column: 2; justify-self: end; }
+  #recent tbody th { grid-column: 1; }
+}

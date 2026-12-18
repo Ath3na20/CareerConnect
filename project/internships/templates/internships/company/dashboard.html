@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Dashboard | CareerConnect</title>
+  <link rel="stylesheet" href="/static/internships/css/company.css">
+</head>
+<body class="company">
+  <!-- P16: static example for the first deliverable. Icons are defined only once. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><path d="M4 7H20Q22 7 22 9V19Q22 21 20 21H4Q2 21 2 19V9Q2 7 4 7Z M8 7V5Q8 3 10 3H14Q16 3 16 5V7M2 12Q12 16 22 12M12 12V15"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><path d="M15 21V19Q15 15 11 15H6Q2 15 2 19V21M8.5 11A4 4 0 1 0 8.5 3A4 4 0 0 0 8.5 11M16 3.5Q22 7 16 10.5M18 15Q22 16 22 19V21"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><path d="M4 21V3H15V21M15 8H21V21M2 21H22M8 7H11M8 11H11M8 15H11M18 12V13M18 16V17"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12H20M14 6 20 12 14 18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M9 5H5V21H19V5H15M9 3H15V7H9ZM8 14 11 17 16 11"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="M4 16 17 3Q18 2 19 3L21 5Q22 6 21 7L8 20 3 21ZM15 5 19 9"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12M15 12A3 3 0 1 0 9 12A3 3 0 1 0 15 12"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10C20 15 12 22 12 22S4 15 4 10A8 8 0 0 1 20 10ZM15 10A3 3 0 1 0 9 10A3 3 0 1 0 15 10"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9 12 15 18 9"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="M6 6 1 12 6 18M18 6 23 12 18 18M15 4 9 20"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 10 19 4V19L3 14ZM6 15 8 21H12L10 16M22 10V13"/></symbol>
+    <symbol id="logout" viewBox="0 0 24 24"><path d="M10 3H4V21H10M9 12H22M17 7 22 12 17 17"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 68 42" aria-hidden="true">
+          <path d="M31 8a15 15 0 1 0 1 25L44 20M37 34a15 15 0 1 0-1-25L24 22"/>
+        </svg>
+        <span>Career<span>Connect</span></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/internships/">Find Internships</a>
+        <a class="selected" href="/company/dashboard/" aria-current="page">For Employers</a>
+        <a href="/about/">About Us</a>
+      </nav>
+      <details class="account">
+        <summary aria-label="Account menu"><span class="avatar">BS</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div class="menu">
+          <a href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
+          <form action="/accounts/logout/" method="post">
+            <button type="submit" disabled title="Static preview"><svg class="icon" aria-hidden="true"><use href="#logout"/></svg> Log Out</button>
+          </form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel sidebar">
+      <div class="identity">
+        <span class="leaf" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#356b53" d="M5 34C4 15 14 6 36 4Q33 34 9 33L27 14Z"/><path stroke="#173c30" stroke-width="2" d="M4 37L24 16"/></svg></span>
+        <div><strong>Bloom Studio</strong><small>Employer Account</small></div>
+      </div>
+      <nav aria-label="Company">
+        <a class="selected" href="/company/dashboard/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#home"/></svg> Dashboard</a>
+        <a href="/company/internships/"><svg class="icon" aria-hidden="true"><use href="#case"/></svg> My Internships</a>
+        <a href="#recent"><svg class="icon" aria-hidden="true"><use href="#users"/></svg> Applicants</a>
+        <a href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="welcome">
+        <div>
+          <h1>Welcome back, Bloom Studio <span aria-hidden="true">👋</span></h1>
+          <p>Manage your internships and review new applications.</p>
+        </div>
+        <a class="button" href="/company/internships/create/"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> Post an Internship</a>
+      </div>
+
+      <!-- Six internships in total. The three active ones are listed below. -->
+      <section class="metrics" aria-label="Company statistics">
+        <div class="panel metric">
+          <span class="tile"><svg class="icon" aria-hidden="true"><use href="#case"/></svg></span>
+          <div><strong>6</strong><small>Total Postings</small></div>
+        </div>
+        <div class="panel metric">
+          <span class="tile"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+          <div><strong>3</strong><small>Active Postings</small></div>
+        </div>
+        <div class="panel metric">
+          <span class="tile"><svg class="icon" aria-hidden="true"><use href="#users"/></svg></span>
+          <div><strong>24</strong><small>Total Applications</small></div>
+        </div>
+        <div class="panel metric">
+          <span class="tile"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg></span>
+          <div><strong>7</strong><small>Pending Applications</small></div>
+        </div>
+      </section>
+
+      <div class="middle">
+        <section class="panel section">
+          <div class="section-top">
+            <h2>Active Internship Postings</h2>
+            <a href="/company/internships/">View all postings <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+          </div>
+          <a class="posting" href="/company/internships/1/applicants/">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#speaker"/></svg></span>
+            <div class="position">
+              <strong>Digital Marketing Intern</strong>
+              <small><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Athens <span>·</span> Hybrid</small>
+            </div>
+            <span class="badge active">Active</span>
+            <span class="count">10 applications <svg class="icon" aria-hidden="true"><use href="#right"/></svg></span>
+          </a>
+          <a class="posting" href="/company/internships/2/applicants/">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#code"/></svg></span>
+            <div class="position">
+              <strong>Web Developer Intern</strong>
+              <small><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Thessaloniki <span>·</span> Remote</small>
+            </div>
+            <span class="badge active">Active</span>
+            <span class="count">6 applications <svg class="icon" aria-hidden="true"><use href="#right"/></svg></span>
+          </a>
+          <a class="posting" href="/company/internships/3/applicants/">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#users"/></svg></span>
+            <div class="position">
+              <strong>HR Intern</strong>
+              <small><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Athens <span>·</span> On-site</small>
+            </div>
+            <span class="badge active">Active</span>
+            <span class="count">4 applications <svg class="icon" aria-hidden="true"><use href="#right"/></svg></span>
+          </a>
+        </section>
+
+        <section class="panel profile">
+          <div class="cover" aria-hidden="true"></div>
+          <div class="identity">
+            <span class="leaf" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#356b53" d="M5 34C4 15 14 6 36 4Q33 34 9 33L27 14Z"/><path stroke="#173c30" stroke-width="2" d="M4 37L24 16"/></svg></span>
+            <div><h2>Bloom Studio</h2><small>Marketing &amp; Creative Agency</small></div>
+          </div>
+          <p>We help brands tell their story through design and digital marketing.</p>
+          <a class="button outline" href="/company/profile/edit/"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg> Edit Company Profile</a>
+        </section>
+      </div>
+
+      <section class="panel section" id="recent">
+        <div class="section-top">
+          <h2>Recent Applicants</h2>
+          <a href="/company/internships/">View by posting <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Recent applications">
+          <table>
+            <thead>
+              <tr><th>Applicant</th><th>Position</th><th>Applied on</th><th>Status</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="avatar" aria-hidden="true">EM</span>Eleni Markou</th>
+                <td>Digital Marketing Intern</td>
+                <td>Dec 15, 2026</td>
+                <td><span class="badge pending">Pending</span></td>
+                <td><a class="view" aria-label="View application from Eleni Markou" href="/company/applications/1/"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="avatar" aria-hidden="true">GP</span>Giorgos Papadopoulos</th>
+                <td>Web Developer Intern</td>
+                <td>Dec 14, 2026</td>
+                <td><span class="badge pending">Pending</span></td>
+                <td><a class="view" aria-label="View application from Giorgos Papadopoulos" href="/company/applications/2/"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="avatar" aria-hidden="true">KI</span>Katerina Ioannou</th>
+                <td>HR Intern</td>
+                <td>Dec 13, 2026</td>
+                <td><span class="badge accepted">Accepted</span></td>
+                <td><a class="view" aria-label="View application from Katerina Ioannou" href="/company/applications/3/"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="avatar" aria-hidden="true">NL</span>Nikos Laskaris</th>
+                <td>Digital Marketing Intern</td>
+                <td>Dec 12, 2026</td>
+                <td><span class="badge rejected">Rejected</span></td>
+                <td><a class="view" aria-label="View application from Nikos Laskaris" href="/company/applications/4/"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

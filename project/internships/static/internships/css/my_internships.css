@@ -1,0 +1,96 @@
+/* P17 uses the shared layout and colours from company.css. */
+.company main { align-content: start; }
+.listings { padding: 0 clamp(14px, 1.65vw, 28px) 6px; }
+.list-tools, .filters, .job-title, .applications, .actions, .actions a, .availability {
+  display: flex;
+  align-items: center;
+}
+.list-tools { justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 21px 0; }
+.summary, .company .note { color: var(--text); font-size: 14px; }
+.company .note { padding-inline: 5px; }
+.filters { flex-wrap: wrap; gap: 4px; padding: 4px; background: #f2f5f0; border-radius: 12px; }
+.filters label { position: relative; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 9px; cursor: pointer; }
+.filters input { position: absolute; inset: 0; opacity: 0; width: 100%; margin: 0; cursor: pointer; }
+.filters label:hover { background: white; }
+.filters label:has(:checked) { color: white; background: var(--pine); }
+.filters label:has(:focus-visible) { outline: 3px solid #458169; outline-offset: 2px; }
+
+/* All six rows share the same column widths. */
+.job-line {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(104px, 1fr) minmax(145px, 1.2fr) minmax(108px, .92fr) 116px;
+  align-items: center;
+  gap: 12px;
+  padding: 19px 13px;
+  font-size: 14px;
+}
+.headings { background: #f3f5f2; border-radius: 9px; padding-block: 12px; font-weight: 600; color: var(--text); }
+.headings span:last-child { text-align: center; }
+.job + .job { border-top: 1px solid var(--border); }
+.job-title { gap: 14px; }
+.job-title .tile { flex: none; }
+.job-title .position small { display: flex; align-items: center; }
+.job-title h2 { font-size: 16px; letter-spacing: -.02em; }
+.job time span { display: none; }
+.company .applications { gap: 8px; color: var(--pine); font-weight: 500; font-size: 13px; }
+.applications strong { border-radius: 9px; background: #eef4ed; padding: 6px 4px; min-width: 32px; text-align: center; font-size: 14px; }
+.applications:hover { text-decoration: underline; }
+.actions { gap: 8px; justify-content: flex-end; }
+.actions a { padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; color: var(--pine); gap: 6px; font-weight: 500; }
+.actions .icon { width: 17px; height: 17px; }
+.actions a:last-child { color: #983f42; padding: 9px; }
+.actions a:hover { background: var(--sage); }
+.actions a:last-child:hover { background: #fcefeb; }
+
+/* The checkbox is a local preview. It does not submit data. */
+.availability { width: fit-content; gap: 8px; cursor: pointer; color: var(--text); font-weight: 500; }
+.availability input {
+  appearance: none;
+  width: 38px;
+  height: 22px;
+  padding: 3px;
+  background: #77857e;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 0;
+}
+.availability input::before { content: ""; display: block; width: 16px; height: 16px; background: white; border-radius: 50%; }
+.availability input:checked { background: var(--pine); }
+.availability input:checked::before { transform: translateX(16px); }
+.availability .on { color: var(--pine); }
+.availability input:checked ~ .off, .availability input:not(:checked) ~ .on { display: none; }
+.expired { background: #faf0dc; color: #784b0c; }
+.company .no-results { padding: 35px 10px; text-align: center; }
+
+/* Show only the matching rows. Browsers without :has() show all six. */
+.no-results { display: none; }
+@supports selector(:has(*)) {
+  .listings:has([value="active"]:checked) .job:not(:has(.availability input:checked)),
+  .listings:has([value="inactive"]:checked) .job:not(:has(.availability input:not(:checked))),
+  .listings:has([value="expired"]:checked) .job:not(:has(.expired)) { display: none; }
+  .listings:has([value="active"]:checked):not(:has(.availability input:checked)) .no-results,
+  .listings:has([value="inactive"]:checked):not(:has(.availability input:not(:checked))) .no-results { display: block; }
+}
+
+@media (max-width: 940px) {
+  .headings { display: none; }
+  .list-tools { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .job { grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 18px 0; }
+  .job-status { grid-column: 2; grid-row: 1; justify-self: end; }
+  .job time { color: var(--text); }
+  .job time span { display: inline; }
+  .applications { grid-column: 1; }
+  .actions { grid-column: 2; grid-row: 2 / 4; align-self: end; }
+}
+@media (max-width: 580px) {
+  .filters { width: 100%; gap: 0; justify-content: space-between; }
+  .filters label { padding: 8px 5px; font-size: clamp(11px, 3.2vw, 14px); }
+  .job-title { grid-column: 1 / -1; }
+  .job { gap: 12px 4px; }
+  .job-status { grid-row: 2; }
+  .actions { grid-row: 3; gap: 5px; }
+  .actions a { padding-inline: 7px; }
+  .job time, .availability, .company .applications { font-size: 12px; }
+  .company .applications { gap: 5px; }
+  .listings { padding-inline: 11px; }
+}
