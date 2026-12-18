@@ -1,0 +1,85 @@
+/* P20 — built on the existing company.css layout */
+.company .delete-page {
+  width: min(100%, 790px);
+  margin: 0 auto;
+  align-content: start;
+  gap: 18px;
+}
+.delete-page .back, .delete-heading, .job-heading, .delete-page dt,
+.warning, .delete-actions, .danger-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.delete-page .back { color: var(--pine); width: fit-content; font-weight: 600; padding-block: 4px; }
+.delete-page .back:hover { text-decoration: underline; }
+.delete-page .panel { padding: clamp(20px, 2.5vw, 36px); }
+.delete-heading { gap: 18px; }
+.delete-heading p { margin-top: 5px; }
+.danger-icon {
+  background: #faeae7;
+  border-radius: 17px;
+  color: #a13838;
+  width: 60px;
+  height: 60px;
+  justify-content: center;
+  flex: none;
+}
+.danger-icon .icon { width: 29px; height: 29px; }
+.job-summary {
+  margin: 28px 0 20px;
+  padding: 22px;
+  background: #f6f9f5;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+.job-heading { gap: 14px; }
+.job-heading h2 { margin-top: 3px; }
+.job-heading .tile { width: 50px; height: 50px; }
+.job-heading .icon { width: 26px; height: 26px; }
+.job-summary dl {
+  margin: 20px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1.3fr 1fr .85fr;
+  gap: 15px;
+}
+.job-summary dt { font-size: 14px; color: var(--text); gap: 6px; }
+.job-summary dt .icon { width: 16px; height: 16px; }
+.job-summary dd { margin: 5px 0 0; font-weight: 600; }
+.warning { align-items: flex-start; background: #fff5f1; color: #913232; padding: 17px 19px; border-radius: 13px; }
+.warning .icon { margin-top: 1px; }
+.warning p { margin-top: 4px; color: #63413a; font-size: 15px; }
+.delete-actions { justify-content: flex-end; gap: 14px; margin-top: 28px; }
+.delete-actions .outline { padding: 12px 24px; font-size: 16px; margin-top: 0; }
+.delete-actions .delete-button {
+  background: #a53636;
+  border-color: #a53636;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.delete-actions .delete-button:hover { background: #81292a; }
+#outcome p { margin: 16px 0 24px; }
+#outcome a { width: fit-content; white-space: normal; }
+@media (max-width: 640px) {
+  .company .delete-page { gap: 12px; }
+  .delete-heading { align-items: flex-start; gap: 12px; }
+  .delete-heading h1 { font-size: 23px; }
+  .delete-heading p, .warning p { font-size: 14px; }
+  .danger-icon { width: 40px; height: 40px; border-radius: 12px; }
+  .danger-icon .icon { width: 22px; height: 22px; }
+  .job-summary { margin: 19px 0 15px; padding: 15px; }
+  .job-heading .tile { display: none; }
+  .job-summary dl { grid-template-columns: 1fr; gap: 12px; padding-top: 13px; margin-top: 13px; }
+  .job-summary dl div { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .job-summary dd { margin: 0; font-size: 14px; }
+  .warning { padding: 14px; }
+  .delete-actions { margin-top: 19px; gap: 8px; flex-wrap: wrap; }
+  .delete-actions .button { font-size: 14px; padding: 12px; gap: 6px; }
+}
+@media (max-width: 390px) {
+  .delete-actions .button { width: 100%; }
+  .delete-page .panel { padding: 14px; }
+}

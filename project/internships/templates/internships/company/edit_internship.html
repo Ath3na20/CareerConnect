@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Internship | CareerConnect</title>
+  <link rel="stylesheet" href="/static/internships/css/company.css">
+  <link rel="stylesheet" href="/static/internships/css/internship_form.css">
+  <style>
+    #edit-posting[hidden] { display: none; }
+    #preview dl { max-height: 36vh; overflow-y: auto; }
+    #preview dt { color: var(--pine); font-weight: 600; }
+    #preview dd { margin: 3px 0 12px; white-space: pre-wrap; }
+    #preview .button { width: 100%; }
+    #preview .back-link { display: block; text-align: center; padding-top: 16px; }
+    #role { overflow-wrap: anywhere; }
+    #return-link { text-decoration: underline; }
+  </style>
+</head>
+<body class="company">
+  <!-- P19: static example for the first deliverable. Icons are defined only once. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><path d="M4 7H20Q22 7 22 9V19Q22 21 20 21H4Q2 21 2 19V9Q2 7 4 7Z M8 7V5Q8 3 10 3H14Q16 3 16 5V7M2 12Q12 16 22 12M12 12V15"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><path d="M15 21V19Q15 15 11 15H6Q2 15 2 19V21M8.5 11A4 4 0 1 0 8.5 3A4 4 0 0 0 8.5 11M16 3.5Q22 7 16 10.5M18 15Q22 16 22 19V21"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><path d="M4 21V3H15V21M15 8H21V21M2 21H22M8 7H11M8 11H11M8 15H11M18 12V13M18 16V17"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="M4 16 17 3Q18 2 19 3L21 5Q22 6 21 7L8 20 3 21ZM15 5 19 9"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9 12 15 18 9"/></symbol>
+    <symbol id="logout" viewBox="0 0 24 24"><path d="M10 3H4V21H10M9 12H22M17 7 22 12 17 17"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 68 42" aria-hidden="true">
+          <path d="M31 8a15 15 0 1 0 1 25L44 20M37 34a15 15 0 1 0-1-25L24 22"/>
+        </svg>
+        <span>Career<span>Connect</span></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/internships/">Find Internships</a>
+        <a class="selected" href="/company/dashboard/">For Employers</a>
+        <a href="/about/">About Us</a>
+      </nav>
+      <details class="account">
+        <summary aria-label="Account menu"><span class="avatar">BS</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div class="menu">
+          <a href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
+          <form action="/accounts/logout/" method="post">
+            <button type="submit" disabled title="Static preview"><svg class="icon" aria-hidden="true"><use href="#logout"/></svg> Log Out</button>
+          </form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel sidebar">
+      <div class="identity">
+        <span class="leaf" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#356b53" d="M5 34C4 15 14 6 36 4Q33 34 9 33L27 14Z"/><path stroke="#173c30" stroke-width="2" d="M4 37L24 16"/></svg></span>
+        <div><strong>Bloom Studio</strong><small>Employer Account</small></div>
+      </div>
+      <nav aria-label="Company">
+        <a href="/company/dashboard/"><svg class="icon" aria-hidden="true"><use href="#home"/></svg> Dashboard</a>
+        <a class="selected" href="/company/internships/" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#case"/></svg> My Internships</a>
+        <a href="/company/dashboard/#recent"><svg class="icon" aria-hidden="true"><use href="#users"/></svg> Applicants</a>
+        <a href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="form-heading">
+        <h1>Edit internship</h1>
+        <p id="role">Bloom Studio</p>
+      </header>
+
+      <a id="return-link" href="/company/internships/">Back to My Internships</a>
+      <!-- P19 is a static mockup. The employer comes from the company profile. -->
+      <form class="posting-form" id="edit-posting" method="post" hidden>
+        <section class="panel form-section" aria-labelledby="basics">
+          <h2 id="basics"><svg class="icon" aria-hidden="true"><use href="#case"/></svg>Basic information</h2>
+          <div class="basic-fields">
+            <label class="wide">Internship title *
+              <input name="title" placeholder="e.g. Digital Marketing Intern" required>
+            </label>
+            <label>Category *
+              <select name="category" required>
+                <option value="">Select category</option>
+                <option>Marketing</option>
+                <option>HR</option>
+                <option>Finance</option>
+                <option>IT</option>
+                <option>Business Analytics</option>
+                <option>Operations</option>
+                <option>Sales</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Location *
+              <input name="location" placeholder="e.g. Athens" required>
+            </label>
+            <label>Work mode *
+              <select name="work_mode" required>
+                <option value="">Select mode</option>
+                <option>On-site</option>
+                <option>Hybrid</option>
+                <option>Remote</option>
+              </select>
+            </label>
+            <label>Employment type *
+              <select name="employment_type" required>
+                <option value="">Select type</option>
+                <option>Full-time</option>
+                <option>Part-time</option>
+              </select>
+            </label>
+            <label>Duration *
+              <input name="duration" placeholder="e.g. 6 months" required>
+            </label>
+            <label>Application deadline *
+              <input type="date" name="deadline" required>
+            </label>
+            <label>Compensation *
+              <select name="compensation" required>
+                <option value="">Select payment</option>
+                <option>Paid</option>
+                <option>Unpaid</option>
+              </select>
+            </label>
+            <label>Amount (€ per month)
+              <input name="amount" type="number" step="0.01" min="0.01" placeholder="e.g. 750" disabled>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel form-section" aria-labelledby="description">
+          <h2 id="description"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg>Internship description</h2>
+          <div class="description-fields">
+            <label>Job description *
+              <textarea name="description" rows="2" placeholder="Introduce the team and the purpose of the role." required></textarea>
+            </label>
+            <label>Responsibilities *
+              <textarea name="responsibilities" rows="2" placeholder="What will the intern do on a typical day?" required></textarea>
+            </label>
+            <label>Required qualifications *
+              <textarea name="qualifications" rows="2" placeholder="List the skills or experience students need." required></textarea>
+            </label>
+            <label>Benefits
+              <textarea name="benefits" rows="2" placeholder="e.g. Mentoring, training or a travel allowance"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <small>* Required fields</small>
+          <a class="cancel" href="/company/internships/">Cancel</a>
+          <button type="submit" class="button" disabled>Save changes
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12L9 17L20 6"/></svg>
+          </button>
+        </div>
+      </form>
+
+      <dialog id="preview" aria-labelledby="preview-title">
+        <small>Editing preview · Bloom Studio</small>
+        <h2 id="preview-title">Review your changes</h2>
+        <dl id="changes"></dl>
+        <p>This is a demo. Changes are not saved to the database.</p>
+        <form method="dialog">
+          <button class="button">Continue editing</button>
+        </form>
+        <a class="back-link" href="/company/internships/">Discard and return to My Internships</a>
+      </dialog>
+    </main>
+  </div>
+  <script>
+    // The six example postings use the same IDs as the links on My Internships.
+    const postings = {
+      "1": {
+        "title": "Digital Marketing Intern",
+        "category": "Marketing",
+        "location": "Athens",
+        "work_mode": "Hybrid",
+        "employment_type": "Full-time",
+        "duration": "6 months",
+        "deadline": "2027-01-22",
+        "compensation": "Paid",
+        "amount": "750",
+        "description": "Join our marketing team and help plan digital campaigns for local brands.",
+        "responsibilities": "Draft social posts, schedule content and track campaign results.",
+        "qualifications": "Strong writing skills and basic knowledge of social media.",
+        "benefits": "Weekly mentoring and access to design workshops."
+      },
+      "2": {
+        "title": "Web Developer Intern",
+        "category": "IT",
+        "location": "Thessaloniki",
+        "work_mode": "Remote",
+        "employment_type": "Full-time",
+        "duration": "6 months",
+        "deadline": "2027-02-05",
+        "compensation": "Paid",
+        "amount": "850",
+        "description": "Build accessible web pages with our development team.",
+        "responsibilities": "Create reusable components, fix bugs and test mobile layouts.",
+        "qualifications": "Familiarity with HTML, CSS, JavaScript and Git.",
+        "benefits": "Remote work and weekly code reviews."
+      },
+      "3": {
+        "title": "HR Intern",
+        "category": "HR",
+        "location": "Athens",
+        "work_mode": "On-site",
+        "employment_type": "Part-time",
+        "duration": "3 months",
+        "deadline": "2027-01-31",
+        "compensation": "Paid",
+        "amount": "450",
+        "description": "Help new team members settle in at Bloom Studio.",
+        "responsibilities": "Coordinate interviews and prepare onboarding materials.",
+        "qualifications": "Organisational skills and an interest in recruitment.",
+        "benefits": "Flexible hours and a dedicated mentor."
+      },
+      "4": {
+        "title": "Graphic Design Intern",
+        "category": "Other",
+        "location": "Athens",
+        "work_mode": "Hybrid",
+        "employment_type": "Part-time",
+        "duration": "4 months",
+        "deadline": "2027-01-15",
+        "compensation": "Paid",
+        "amount": "500",
+        "description": "Design campaign materials for print and digital channels.",
+        "responsibilities": "Create layouts, resize assets and refine brand guidelines.",
+        "qualifications": "A small design portfolio and basic Figma skills.",
+        "benefits": "Portfolio reviews and access to design software."
+      },
+      "5": {
+        "title": "Finance Intern",
+        "category": "Finance",
+        "location": "Piraeus",
+        "work_mode": "On-site",
+        "employment_type": "Full-time",
+        "duration": "6 months",
+        "deadline": "2027-02-12",
+        "compensation": "Paid",
+        "amount": "800",
+        "description": "Work with our finance team on monthly spending reports.",
+        "responsibilities": "Check invoices, reconcile expenses and update spreadsheets.",
+        "qualifications": "Excel skills and a basic understanding of accounting.",
+        "benefits": "Travel allowance and training in accounting software."
+      },
+      "6": {
+        "title": "Data Analyst Intern",
+        "category": "Business Analytics",
+        "location": "Athens",
+        "work_mode": "Remote",
+        "employment_type": "Part-time",
+        "duration": "3 months",
+        "deadline": "2026-11-30",
+        "compensation": "Paid",
+        "amount": "400",
+        "description": "Explore marketing data to understand audience behaviour.",
+        "responsibilities": "Clean datasets and create charts for campaign reports.",
+        "qualifications": "Basic SQL and spreadsheet skills.",
+        "benefits": "Remote work and individual feedback on each report."
+      }
+    };
+
+    // Example: /company/internships/1/edit/ identifies the first posting.
+    const match = window.location.pathname.match(/internships\/(\d+)\/edit\/?$/);
+    const posting = match && postings[match[1]];
+    const heading = document.getElementById('role');
+
+    if (posting) {
+      heading.textContent = posting.title + ' · Bloom Studio';
+      document.getElementById('return-link').hidden = true;
+      showEditor(posting);
+    } else {
+      heading.textContent = 'This posting is unavailable. Choose a position from My Internships.';
+    }
+
+    function showEditor(original) {
+      const form = document.getElementById('edit-posting');
+      const fields = form.elements;
+      const preview = document.getElementById('preview');
+
+      for (const [name, value] of Object.entries(original)) {
+        fields.namedItem(name).value = value;
+      }
+
+      function updateAmount() {
+        fields.amount.disabled = fields.compensation.value !== 'Paid';
+      }
+      fields.compensation.addEventListener('change', updateAmount);
+      updateAmount();
+
+      // An existing expired deadline can be left unchanged or extended.
+      const today = new Date();
+      const month = String(today.getMonth() + 1).padStart(2, '0');
+      const day = String(today.getDate()).padStart(2, '0');
+      const minimum = [today.getFullYear(), month, day].join('-');
+      function checkDeadline() {
+        fields.deadline.min = fields.deadline.value === original.deadline ? '' : minimum;
+      }
+      fields.deadline.addEventListener('input', checkDeadline);
+      checkDeadline();
+
+      // Show changes only in the browser. The static Django view receives no POST.
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const data = new FormData(form);
+        const changes = document.getElementById('changes');
+        changes.replaceChildren();
+        for (const [name, value] of data) {
+          if (value === original[name]) continue;
+          const label = document.createElement('dt');
+          label.textContent = fields.namedItem(name).labels[0].firstChild.textContent.replace('*', '').trim();
+          const detail = document.createElement('dd');
+          detail.textContent = value || 'Removed';
+          changes.append(label, detail);
+        }
+        document.getElementById('preview-title').textContent =
+          changes.childElementCount ? 'Review your changes' : 'No changes yet';
+        preview.showModal();
+      });
+      form.hidden = false;
+      form.querySelector('button').disabled = false;
+    }
+  </script>
+</body>
+</html>

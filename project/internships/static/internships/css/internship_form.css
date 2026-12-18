@@ -1,0 +1,99 @@
+/* Shared company styles are defined in company.css. */
+.form-heading {
+  background:
+    radial-gradient(ellipse 20% 180% at 106% 122%, #90b69a 55%, transparent 55.5%),
+    radial-gradient(ellipse 22% 180% at 97% 141%, #59886e 65%, transparent 65.5%),
+    radial-gradient(ellipse 27% 170% at 99% 96%, #3b7158 70%, transparent 70.5%),
+    var(--pine);
+  color: white;
+  padding: 22px 23% 22px 26px;
+  border-radius: 18px;
+}
+.form-heading p { color: #e6f3e8; margin-top: 6px; }
+.posting-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space);
+}
+.form-section {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 1.65vw, 28px);
+}
+.form-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.form-section h2 .icon {
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 11px;
+  background: var(--sage);
+  color: var(--pine);
+}
+.basic-fields, .description-fields {
+  display: grid;
+  flex: 1;
+  gap: 17px;
+}
+.basic-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wide, .form-actions { grid-column: 1 / -1; }
+.posting-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 15px;
+  min-width: 0;
+}
+.posting-form input, .posting-form textarea, .posting-form select {
+  font: 400 15px/1.35 Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: white;
+  padding: 11px 12px;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #cdd7cf;
+  border-radius: 9px;
+}
+.posting-form textarea { resize: vertical; min-height: 65px; flex: 1 0 auto; }
+.posting-form input, .posting-form select { min-height: 45px; }
+.posting-form :is(textarea, input)::placeholder { color: #69756e; opacity: 1; }
+.posting-form select:invalid { color: #657369; }
+.posting-form input:disabled { background: #f3f5f2; cursor: not-allowed; }
+.posting-form :is(input, select, textarea):user-invalid { border-color: #b64640; }
+.form-actions { display: flex; align-items: center; gap: 20px; padding: 0 3px; }
+.form-actions small { margin-right: auto; }
+.form-actions .cancel { font-weight: 600; color: var(--pine); padding: 10px 6px; }
+.cancel:hover { text-decoration: underline; }
+.company button.button { font: inherit; font-weight: 600; cursor: pointer; }
+#preview {
+  color: var(--ink);
+  width: min(91%, 440px);
+  border: 0;
+  border-radius: 18px;
+  padding: 26px;
+  overflow-wrap: anywhere;
+}
+#preview::backdrop { background: #0e2e2266; }
+#preview h2 { margin: 8px 0; }
+#preview p { margin-bottom: 18px; }
+@media (max-width: 980px) {
+  .posting-form { grid-template-columns: minmax(0, 1fr); }
+  .posting-form textarea { min-height: 90px; }
+}
+@media (max-width: 570px) {
+  .form-heading { padding: 19px; background: var(--pine); }
+  .form-heading p { font-size: 15px; }
+  .basic-fields { grid-template-columns: minmax(0, 1fr); }
+  .form-actions { gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+  .form-actions small { width: 100%; }
+  .company .form-actions button { padding: 12px; font-size: 14px; gap: 5px; }
+  .form-section { padding: 15px; }
+  .posting-form input, .posting-form textarea, .posting-form select { font-size: 16px; }
+}
