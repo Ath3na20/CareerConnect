@@ -54,4 +54,32 @@ urlpatterns = [
         ),
         name="delete_internship",
     ),
+    path(
+        "company/internships/<int:pk>/applicants/",
+        TemplateView.as_view(
+            template_name="internships/company/applicants.html"
+        ),
+        name="applicants",
+    ),
+    path(
+        "company/applications/<int:pk>/",
+        TemplateView.as_view(
+            template_name="internships/company/applicant_detail.html"
+        ),
+        name="applicant_detail",
+    ),
+    path(
+        "company/profile/",
+        TemplateView.as_view(
+            template_name="internships/company/profile.html"
+        ),
+        name="company_profile",
+    ),
+    path(
+        "company/profile/edit/",
+        TemplateView.as_view(
+            template_name="internships/company/edit_profile.html"
+        ),
+        name="edit_company_profile",
+    ),
 ]

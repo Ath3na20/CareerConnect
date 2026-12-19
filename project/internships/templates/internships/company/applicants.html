@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Applicants | CareerConnect</title>
+  <link rel="stylesheet" href="/static/internships/css/company.css">
+  <link rel="stylesheet" href="/static/internships/css/applicants.css">
+</head>
+<body class="company">
+  <!-- P21: static example for the first deliverable. Icons are defined only once. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><path d="M4 7H20Q22 7 22 9V19Q22 21 20 21H4Q2 21 2 19V9Q2 7 4 7Z M8 7V5Q8 3 10 3H14Q16 3 16 5V7M2 12Q12 16 22 12M12 12V15"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><path d="M15 21V19Q15 15 11 15H6Q2 15 2 19V21M8.5 11A4 4 0 1 0 8.5 3A4 4 0 0 0 8.5 11M16 3.5Q22 7 16 10.5M18 15Q22 16 22 19V21"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><path d="M4 21V3H15V21M15 8H21V21M2 21H22M8 7H11M8 11H11M8 15H11M18 12V13M18 16V17"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12H20M14 6 20 12 14 18"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9 12 15 18 9"/></symbol>
+    <symbol id="logout" viewBox="0 0 24 24"><path d="M10 3H4V21H10M9 12H22M17 7 22 12 17 17"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 68 42" aria-hidden="true">
+          <path d="M31 8a15 15 0 1 0 1 25L44 20M37 34a15 15 0 1 0-1-25L24 22"/>
+        </svg>
+        <span>Career<span>Connect</span></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/internships/">Find Internships</a>
+        <a class="selected" href="/company/dashboard/">For Employers</a>
+        <a href="/about/">About Us</a>
+      </nav>
+      <details class="account">
+        <summary aria-label="Account menu"><span class="avatar">BS</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div class="menu">
+          <a href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
+          <form action="/accounts/logout/" method="post">
+            <button type="submit" disabled title="Static preview"><svg class="icon" aria-hidden="true"><use href="#logout"/></svg> Log Out</button>
+          </form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel sidebar">
+      <div class="identity">
+        <span class="leaf" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#356b53" d="M5 34C4 15 14 6 36 4Q33 34 9 33L27 14Z"/><path stroke="#173c30" stroke-width="2" d="M4 37L24 16"/></svg></span>
+        <div><strong>Bloom Studio</strong><small>Employer Account</small></div>
+      </div>
+      <nav aria-label="Company">
+        <a href="/company/dashboard/"><svg class="icon" aria-hidden="true"><use href="#home"/></svg> Dashboard</a>
+        <a href="/company/internships/"><svg class="icon" aria-hidden="true"><use href="#case"/></svg> My Internships</a>
+        <a class="selected" href="#applications" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#users"/></svg> Applicants</a>
+        <a href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
+      </nav>
+    </aside>
+
+    <main class="applicant-page">
+      <div class="welcome">
+        <div>
+          <h1>Applicants</h1>
+          <p id="summary"></p>
+        </div>
+        <label class="picker">Internship
+          <select id="posting"></select>
+        </label>
+      </div>
+
+      <section class="panel applicants" id="applications" aria-label="Applications for this internship" hidden>
+        <div class="tools">
+          <div class="status-tabs" role="group" aria-label="Filter by application status">
+            <button type="button" aria-pressed="true" data-status="All">All <span></span></button>
+            <button type="button" aria-pressed="false" data-status="Pending">Pending <span></span></button>
+            <button type="button" aria-pressed="false" data-status="Accepted">Accepted <span></span></button>
+            <button type="button" aria-pressed="false" data-status="Rejected">Rejected <span></span></button>
+            <button type="button" aria-pressed="false" data-status="Withdrawn">Withdrawn <span></span></button>
+          </div>
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+            <input id="query" type="search" placeholder="Search by name" aria-label="Search by name">
+          </label>
+        </div>
+        <table aria-label="Applicants, newest first">
+          <thead>
+            <tr><th scope="col">Applicant</th><th scope="col">Applied on</th><th scope="col">Status</th><th scope="col">Application</th></tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+        <div class="empty" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#users"/></svg>
+          <h2 id="empty-heading">No matching applicants</h2>
+          <p id="empty-note">Try another name or status.</p>
+          <button type="button" id="clear" class="button">Clear filters</button>
+        </div>
+        <p id="total" role="status"></p>
+      </section>
+      <a class="back" href="/company/internships/">← Back to My Internships</a>
+      <noscript>Enable JavaScript to view the sample applications.</noscript>
+    </main>
+  </div>
+
+  <template id="applicant-row">
+    <tr>
+      <th scope="row"><span class="avatar" aria-hidden="true"></span><span class="person"></span></th>
+      <td class="applied"></td>
+      <td class="state"><span class="badge"></span></td>
+      <td><a class="details">View details <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a></td>
+    </tr>
+  </template>
+  <script src="/static/internships/js/sample_applications.js"></script>
+  <script>
+    // The URL contains the posting ID. Each row links to a separate application ID.
+    const match = location.pathname.match(/internships\/(\d+)\/applicants\/?$/);
+    const postingId = match ? Number(match[1]) : 0;
+    const job = postings[postingId];
+    const picker = document.getElementById('posting');
+    const summary = document.getElementById('summary');
+    const candidates = applications.filter(item => item.posting === postingId);
+    const tabs = document.querySelectorAll('[data-status]');
+    const query = document.getElementById('query');
+    const results = document.getElementById('results');
+    const empty = document.querySelector('.empty');
+    const clear = document.getElementById('clear');
+    let statusFilter = 'All';
+
+    for (const [id, item] of Object.entries(postings)) {
+      picker.add(new Option(item.title, id));
+    }
+    picker.value = String(postingId);
+    picker.addEventListener('change', () => {
+      location.href = '/company/internships/' + picker.value + '/applicants/';
+    });
+    window.addEventListener('pageshow', () => {
+      picker.value = String(postingId);
+      if (job) showResults();
+    });
+
+    if (job) {
+      document.getElementById('applications').hidden = false;
+      const pending = candidates.filter(item => item.status === 'Pending').length;
+      summary.textContent = [job.city, job.mode, pending + ' pending'].join(' · ');
+      if (!candidates.length) {
+        document.querySelector('.tools').hidden = true;
+        clear.hidden = true;
+        document.getElementById('empty-heading').textContent = 'No applications yet';
+        document.getElementById('empty-note').textContent = 'Applications for this position will appear here.';
+      }
+      for (const tab of tabs) {
+        const status = tab.dataset.status;
+        tab.querySelector('span').textContent = candidates.filter(item =>
+          status === 'All' || item.status === status).length;
+        tab.addEventListener('click', () => {
+          statusFilter = status;
+          showResults();
+        });
+      }
+      query.addEventListener('input', showResults);
+      clear.addEventListener('click', () => {
+        statusFilter = 'All';
+        query.value = '';
+        showResults();
+        query.focus();
+      });
+      showResults();
+    } else {
+      summary.textContent = 'Posting unavailable. Select another internship.';
+    }
+
+    function showResults() {
+      const term = query.value.trim().toLowerCase();
+      const matches = candidates.filter(item =>
+        (statusFilter === 'All' || item.status === statusFilter) &&
+        item.name.toLowerCase().includes(term));
+      for (const tab of tabs) {
+        tab.setAttribute('aria-pressed', String(tab.dataset.status === statusFilter));
+      }
+      results.replaceChildren();
+      for (const item of matches) {
+        const row = document.getElementById('applicant-row').content.cloneNode(true);
+        row.querySelector('.avatar').textContent = item.name.split(' ').map(word => word[0]).join('');
+        row.querySelector('.person').textContent = item.name;
+        row.querySelector('.applied').textContent = item.date;
+        const badge = row.querySelector('.badge');
+        badge.textContent = item.status;
+        badge.classList.add(item.status.toLowerCase());
+        const link = row.querySelector('.details');
+        link.href = '/company/applications/' + item.id + '/';
+        link.setAttribute('aria-label', 'View application from ' + item.name);
+        results.append(row);
+      }
+      document.querySelector('table').hidden = !matches.length;
+      empty.hidden = matches.length > 0;
+      document.getElementById('total').textContent = matches.length + ' of ' +
+        candidates.length + ' applications';
+    }
+  </script>
+</body>
+</html>

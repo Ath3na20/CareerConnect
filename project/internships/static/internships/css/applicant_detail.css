@@ -1,0 +1,71 @@
+/* P22 — shared colours, icons and navigation come from company.css. */
+.company .application-page { align-content: start; gap: 16px; }
+.application-page [hidden] { display: none; }
+.application-page .back, .person, .job-info, .application-page h2,
+.document, .file-actions, #skills {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.application-page .back { justify-self: start; font-weight: 600; color: var(--pine); }
+.application-page .back:hover { text-decoration: underline; }
+#application {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(315px, 1fr);
+  gap: var(--space);
+}
+#application .panel { padding: clamp(18px, 1.7vw, 28px); }
+.applicant-card {
+  grid-column: 1 / -1;
+  background: linear-gradient(110deg, white 20%, #edf4eb);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+}
+.person { gap: 18px; overflow-wrap: anywhere; }
+.person .avatar { width: 68px; height: 68px; background: var(--pine); color: white; font-size: 24px; }
+.person p { margin-top: 5px; }
+#status { font-size: 15px; padding: 6px 16px; font-weight: 600; }
+#status::before { content: ""; display: inline-block; width: 8px; height: 8px; background: currentColor; border-radius: 50%; margin-right: 8px; }
+.withdrawn { background: #e4e8e7; color: #485752; }
+.job-info { grid-column: 1 / -1; padding-top: 17px; border-top: 1px solid var(--border); color: var(--pine); flex-wrap: wrap; }
+#applied { margin-left: auto; font-size: 15px; color: var(--text); }
+.column { display: grid; align-content: start; gap: var(--space); min-width: 0; }
+.application-page h2 { font-size: 21px; margin-bottom: 18px; letter-spacing: -.025em; }
+.application-page h2 .icon { color: var(--pine); width: 25px; height: 25px; }
+.application-page dl { margin: 0; display: grid; grid-template-columns: 30% 1fr; gap: 14px; }
+.application-page dt { color: var(--text); }
+.application-page dd { margin: 0; font-weight: 600; }
+#skills { flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+#skills span { background: var(--sage); color: var(--pine); border-radius: 9px; font-size: 14px; padding: 5px 12px; }
+#message { line-height: 1.72; }
+.document { padding: 14px; background: #f6f7f4; border-radius: 12px; font-size: 15px; overflow-wrap: anywhere; }
+.document strong { background: #fbe6e4; color: #933737; padding: 12px 8px; border-radius: 9px; font-size: 13px; }
+.document small { margin-top: 3px; }
+.file-actions { margin-top: 16px; gap: 10px; }
+.file-actions a { flex: 1; }
+#application button { cursor: pointer; font-family: inherit; font-size: 15px; }
+#choices { display: grid; gap: 11px; margin-top: 18px; }
+#choices[hidden] { display: none; }
+#reject { color: #942f33; border-color: #e5b3b3; padding-block: 12px; }
+#reject:hover { background: #fff3f2; }
+#reset { margin-top: 15px; padding: 5px 0; border: 0; color: var(--pine); background: white; text-decoration: underline; }
+@media (max-width: 830px) {
+  #application { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .applicant-card { grid-template-columns: minmax(0,1fr); gap: 13px; }
+  .person { gap: 12px; }
+  .person .avatar { width: 46px; height: 46px; font-size: 17px; }
+  #email { font-size: 14px; }
+  #status { justify-self: start; font-size: 13px; }
+  .job-info { gap: 6px; }
+  #applied { width: 100%; font-size: 14px; }
+  .application-page dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .application-page dt { font-size: 14px; }
+  .application-page dd { margin-bottom: 7px; }
+  .application-page h2 { font-size: 19px; }
+  .file-actions { flex-wrap: wrap; }
+  #position { max-width: calc(100% - 30px); }
+}

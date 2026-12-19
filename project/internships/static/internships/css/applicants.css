@@ -1,0 +1,87 @@
+/* P21 — application list, built on company.css. */
+.company .applicant-page { align-content: start; }
+.applicant-page [hidden] { display: none; }
+.picker { font-size: 14px; font-weight: 600; min-width: 0; color: var(--pine); }
+.picker select, .search {
+  background: white;
+  border: 1px solid #cad7cc;
+  border-radius: 11px;
+  min-height: 44px;
+  padding: 9px 13px;
+}
+.picker select {
+  display: block;
+  color: var(--ink);
+  font: 600 16px/1.4 Inter, "Segoe UI", Arial, sans-serif;
+  width: min(320px,100%);
+  margin-top: 4px;
+}
+.applicants { padding: clamp(14px,1.6vw,24px); }
+.tools, .status-tabs, .status-tabs button, .search, .details, .applicants tbody th {
+  display: flex;
+  align-items: center;
+}
+.tools { flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.status-tabs { gap: 4px; background: #f2f5f0; border-radius: 12px; padding: 4px; flex-wrap: wrap; }
+.status-tabs button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font: 600 14px/1.4 Inter, "Segoe UI", Arial, sans-serif;
+  gap: 7px;
+  border-radius: 9px;
+  padding: 8px 11px;
+  cursor: pointer;
+}
+.status-tabs span { font-size: 12px; padding: 2px 6px; border-radius: 7px; background: #e1e9df; }
+.status-tabs button:hover { background: white; }
+.status-tabs button[aria-pressed="true"] { background: var(--pine); color: white; }
+.status-tabs button[aria-pressed="true"] span { background: #ffffff26; }
+.search { gap: 9px; color: var(--pine); min-width: 0; }
+.search input { font: inherit; font-size: 15px; background: none; border: 0; min-width: 0; color: var(--ink); width: 184px; }
+.search:focus-within { outline: 2px solid var(--pine); }
+.search input:focus-visible { outline: none; }
+.applicants th, .applicants td { padding: 11px 15px; }
+.applicants thead th { font-weight: 600; color: var(--text); }
+.applicants thead th:last-child { text-align: right; }
+.applicants td { color: var(--text); }
+.applicants table .avatar { flex: none; width: 37px; height: 37px; }
+.applicants .badge { display: inline-flex; gap: 7px; align-items: center; }
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.withdrawn { background: #edf0ef; color: #4a5651; }
+.applicants .details, .applicant-page .back { font-weight: 600; color: var(--pine); font-size: 14px; }
+.details { justify-content: end; gap: 8px; padding-block: 5px; }
+.details .icon { width: 18px; }
+.details:hover, .back:hover { text-decoration: underline; }
+.back { justify-self: start; }
+.applicants #total { padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; }
+.empty { padding: 46px 8px; text-align: center; }
+.empty .icon { width: 46px; height: 46px; margin-bottom: 12px; color: var(--pine); }
+.empty p { margin-top: 8px; }
+.empty .button { margin: 20px auto 0; cursor: pointer; font-size: 15px; }
+@media (max-width: 945px) {
+  .tools { align-items: stretch; flex-direction: column-reverse; gap: 12px; }
+  .status-tabs { justify-content: space-between; }
+  .search input { width: 100%; }
+}
+@media (max-width: 780px) {
+  .applicants table, .applicants tbody { display: block; white-space: normal; }
+  .applicants thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .applicants tbody tr { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 15px 0; }
+  .applicants th, .applicants td { padding: 0; }
+  .applicants .state { grid-row: 1; grid-column: 2; justify-self: end; }
+  .applicants tbody th { grid-column: 1; font-size: 15px; overflow-wrap: anywhere; }
+  .applicants table .avatar { margin-right: 8px; }
+  .applicants .applied { font-size: 13px; }
+  .applicants .applied::before { content: "Applied "; }
+  .applicants .badge { padding: 4px 8px; font-size: 12px; }
+  .applicants .details { font-size: 13px; gap: 4px; }
+  .status-tabs { justify-content: flex-start; }
+  .status-tabs button { font-size: 13px; padding: 7px; gap: 4px; }
+  .tools { margin-bottom: 5px; }
+  .picker, .picker select { width: 100%; }
+}
+@media (max-width: 410px) {
+  .applicants table .avatar { display: none; }
+  .applicants .applied::before { content: ""; }
+}

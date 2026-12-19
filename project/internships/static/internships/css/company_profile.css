@@ -1,0 +1,67 @@
+/* P23 — company information and current openings. */
+.company .company-page { align-content: start; }
+.company-page .welcome, .profile-actions, .studio-title, .company-facts div,
+.company-facts dt, .openings .section-top, .openings .section-top a,
+.openings .position small, .openings .posting, .openings .count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.company-page .welcome, .profile-actions, .openings .section-top { flex-wrap: wrap; }
+.profile-actions .button { margin: 0; padding: 11px 16px; font-size: 15px; gap: 9px; }
+.profile-actions .icon { width: 18px; height: 18px; }
+.company-intro { overflow: hidden; }
+.studio-cover {
+  height: clamp(120px, 11vw, 178px);
+  background: linear-gradient(110deg, #dce8dc, #f8f2e3 73%, #f5ebd2);
+}
+.studio-cover svg { display: block; width: 100%; height: 100%; }
+.studio-title { gap: 22px; padding: 0 28px 22px; }
+.studio-title .leaf {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin-top: -36px;
+  border-radius: 25px;
+  box-shadow: 0 0 0 7px white;
+}
+.studio-title h2 { font-size: clamp(24px, 2vw, 32px); }
+.studio-title div { padding-top: 16px; }
+.studio-title p { margin-top: 3px; }
+.profile-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--space); }
+.company-page .panel:not(.company-intro) { padding: clamp(18px, 1.7vw, 28px); }
+.about-studio p { line-height: 1.62; margin: 13px 0; font-size: 15px; }
+.about-studio h2 + p + p + h2 { margin-top: 24px; }
+.company-facts { margin: 13px 0 0; font-size: 15px; }
+.company-facts div { border-top: 1px solid var(--border); padding: 12px 0; justify-content: space-between; flex-wrap: wrap; }
+.company-facts div:last-child { padding-bottom: 0; }
+.company-facts dt { gap: 9px; color: var(--text); }
+.company-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.company-facts .icon { width: 18px; height: 18px; color: var(--pine); }
+.openings .section-top { justify-content: space-between; }
+.openings .section-top a { gap: 6px; font-size: 14px; }
+.openings .posting { min-height: 100px; }
+.openings .position small { gap: 5px; margin-top: 4px; }
+.openings .count { gap: 9px; width: auto; color: var(--pine); white-space: nowrap; }
+@media (max-width: 1040px) {
+  .profile-grid { grid-template-columns: minmax(0, 1fr); }
+  .openings .posting { min-height: 81px; }
+}
+@media (max-width: 690px) {
+  .company-page .welcome { align-items: flex-start; }
+  .profile-actions { width: 100%; gap: 8px; }
+  .profile-actions .button { flex: 1; padding-inline: 8px; font-size: 14px; }
+  .studio-cover { height: 100px; }
+  .studio-cover svg { width: 640px; position: relative; left: 100%; transform: translateX(-100%); }
+  .studio-title { gap: 12px; padding: 0 16px 16px; }
+  .studio-title .leaf { width: 65px; height: 65px; margin-top: -21px; border-radius: 15px; box-shadow: 0 0 0 5px white; }
+  .studio-title h2 { font-size: 21px; }
+  .studio-title p { font-size: 14px; }
+  .company-facts div { gap: 4px 10px; }
+  .openings .posting { display: grid; gap: 2px; grid-template-columns: minmax(0, 1fr); padding: 12px 0; }
+  .openings .count { padding: 0; justify-self: stretch; justify-content: space-between; }
+}
+@media (max-width: 440px) {
+  .profile-actions .button { width: 100%; flex: auto; }
+  .company-facts dd { width: 100%; margin-left: 27px; }
+}

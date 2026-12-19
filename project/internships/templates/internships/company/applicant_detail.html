@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Applicant Details | CareerConnect</title>
+  <link rel="stylesheet" href="/static/internships/css/company.css">
+  <link rel="stylesheet" href="/static/internships/css/applicant_detail.css">
+</head>
+<body class="company">
+  <!-- P22: static example for the first deliverable. Icons are defined only once. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><path d="M4 7H20Q22 7 22 9V19Q22 21 20 21H4Q2 21 2 19V9Q2 7 4 7Z M8 7V5Q8 3 10 3H14Q16 3 16 5V7M2 12Q12 16 22 12M12 12V15"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><path d="M15 21V19Q15 15 11 15H6Q2 15 2 19V21M8.5 11A4 4 0 1 0 8.5 3A4 4 0 0 0 8.5 11M16 3.5Q22 7 16 10.5M18 15Q22 16 22 19V21"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><path d="M4 21V3H15V21M15 8H21V21M2 21H22M8 7H11M8 11H11M8 15H11M18 12V13M18 16V17"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9 12 15 18 9"/></symbol>
+    <symbol id="logout" viewBox="0 0 24 24"><path d="M10 3H4V21H10M9 12H22M17 7 22 12 17 17"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H14"/></symbol>
+    <symbol id="message-icon" viewBox="0 0 24 24"><path d="M3 19V6Q3 3 6 3H18Q21 3 21 6V14Q21 17 18 17H8L3 21ZM8 8H16M8 12H13"/></symbol>
+    <symbol id="education" viewBox="0 0 24 24"><path d="M2 9L12 4L22 9L12 14ZM6 11V17Q12 21 18 17V11M22 9V16"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4M10 6L4 12L10 18"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 68 42" aria-hidden="true">
+          <path d="M31 8a15 15 0 1 0 1 25L44 20M37 34a15 15 0 1 0-1-25L24 22"/>
+        </svg>
+        <span>Career<span>Connect</span></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/internships/">Find Internships</a>
+        <a class="selected" href="/company/dashboard/">For Employers</a>
+        <a href="/about/">About Us</a>
+      </nav>
+      <details class="account">
+        <summary aria-label="Account menu"><span class="avatar">BS</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div class="menu">
+          <a href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
+          <form action="/accounts/logout/" method="post">
+            <button type="submit" disabled title="Static preview"><svg class="icon" aria-hidden="true"><use href="#logout"/></svg> Log Out</button>
+          </form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel sidebar">
+      <div class="identity">
+        <span class="leaf" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#356b53" d="M5 34C4 15 14 6 36 4Q33 34 9 33L27 14Z"/><path stroke="#173c30" stroke-width="2" d="M4 37L24 16"/></svg></span>
+        <div><strong>Bloom Studio</strong><small>Employer Account</small></div>
+      </div>
+      <nav aria-label="Company">
+        <a href="/company/dashboard/"><svg class="icon" aria-hidden="true"><use href="#home"/></svg> Dashboard</a>
+        <a href="/company/internships/"><svg class="icon" aria-hidden="true"><use href="#case"/></svg> My Internships</a>
+        <a class="selected" id="nav-applicants" href="/company/internships/" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#users"/></svg> Applicants</a>
+        <a href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
+      </nav>
+    </aside>
+
+    <main class="application-page">
+      <a class="back" id="back-link" href="/company/internships/">
+        <svg class="icon" aria-hidden="true"><use href="#back"/></svg><span>Back to My Internships</span>
+      </a>
+      <p id="unavailable">This application is unavailable.</p>
+
+      <article id="application" hidden>
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true"></span>
+            <div>
+              <h1 id="name"></h1>
+              <p id="email"></p>
+            </div>
+          </div>
+          <span class="badge" id="status"></span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"/></svg>
+            <strong id="position"></strong>
+            <span id="applied"></span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"/></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university"></dd>
+              <dt>Department</dt><dd id="degree"></dd>
+              <dt>Year of study</dt><dd id="year"></dd>
+            </dl>
+            <div id="skills" aria-label="Skills"></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"/></svg>Message from the applicant</h2>
+            <p id="message"></p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename"></b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener">View PDF ↗</a>
+              <a id="download" class="button outline" download>Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status"></p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <!-- Static mockup. All profiles and demo CVs are fictional. -->
+  <script src="/static/internships/js/sample_applications.js"></script>
+  <script src="/static/internships/js/sample_profiles.js"></script>
+  <script>
+    const element = id => document.getElementById(id);
+    const match = location.pathname.match(/applications\/(\d+)\/?$/);
+    const application = match && applications.find(item => item.id === Number(match[1]));
+
+    if (application && profiles[application.id]) {
+      const profile = profiles[application.id];
+      const listUrl = '/company/internships/' + application.posting + '/applicants/';
+      element('nav-applicants').href = listUrl;
+      element('back-link').href = listUrl;
+      element('back-link').querySelector('span').textContent = 'Back to applicants';
+      element('initials').textContent = application.name.split(' ').map(word => word[0]).join('');
+      element('name').textContent = application.name;
+      element('email').textContent = profile.email;
+      element('position').textContent = postings[application.posting].title;
+      element('applied').textContent = 'Applied ' + application.date;
+      element('university').textContent = profile.university;
+      element('degree').textContent = profile.degree;
+      element('year').textContent = 'Year ' + profile.year;
+      element('message').textContent = profile.message;
+
+      for (const skill of profile.skills) {
+        const tag = document.createElement('span');
+        tag.textContent = skill;
+        element('skills').append(tag);
+      }
+
+      // These public sample PDFs must never be replaced with actual student documents.
+      const cv = '/static/internships/demo_cvs/application-' + application.id + '.pdf';
+      const filename = application.name.replaceAll(' ', '_') + '_CV.pdf';
+      element('filename').textContent = filename;
+      element('open').href = cv;
+      element('download').href = cv;
+      element('download').download = filename;
+
+      const messages = {
+        Pending: 'Review the application and CV before making a decision.',
+        Accepted: 'This application has already been accepted.',
+        Rejected: 'This application has already been rejected.',
+        Withdrawn: 'The applicant withdrew this application.'
+      };
+      // Decisions are previews only. No data is sent to the server.
+      function showStatus(status) {
+        const isPreview = status !== application.status;
+        element('status').className = 'badge ' + status.toLowerCase();
+        element('status').textContent = status;
+        element('notice').textContent = isPreview
+          ? 'Preview only. This decision has not been saved or sent to the applicant.'
+          : messages[status];
+        element('choices').hidden = status !== 'Pending';
+        element('reset').hidden = !isPreview;
+      }
+
+      if (application.status === 'Pending') {
+        element('accept').onclick = () => showStatus('Accepted');
+        element('reject').onclick = () => showStatus('Rejected');
+        element('reset').onclick = () => showStatus('Pending');
+      }
+      showStatus(application.status);
+      element('unavailable').hidden = true;
+      element('application').hidden = false;
+    }
+  </script>
+</body>
+</html>

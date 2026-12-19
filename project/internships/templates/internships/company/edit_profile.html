@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Company Profile | CareerConnect</title>
+  <link rel="stylesheet" href="/static/internships/css/company.css">
+  <link rel="stylesheet" href="/static/internships/css/company_profile.css">
+  <link rel="stylesheet" href="/static/internships/css/edit_profile.css">
+</head>
+<body class="company">
+  <!-- P24: static example for the first deliverable. Icons are defined only once. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><path d="M4 7H20Q22 7 22 9V19Q22 21 20 21H4Q2 21 2 19V9Q2 7 4 7Z M8 7V5Q8 3 10 3H14Q16 3 16 5V7M2 12Q12 16 22 12M12 12V15"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><path d="M15 21V19Q15 15 11 15H6Q2 15 2 19V21M8.5 11A4 4 0 1 0 8.5 3A4 4 0 0 0 8.5 11M16 3.5Q22 7 16 10.5M18 15Q22 16 22 19V21"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><path d="M4 21V3H15V21M15 8H21V21M2 21H22M8 7H11M8 11H11M8 15H11M18 12V13M18 16V17"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12H20M14 6 20 12 14 18"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="M4 16 17 3Q18 2 19 3L21 5Q22 6 21 7L8 20 3 21ZM15 5 19 9"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10C20 15 12 22 12 22S4 15 4 10A8 8 0 0 1 20 10ZM15 10A3 3 0 1 0 9 10A3 3 0 1 0 15 10"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9 12 15 18 9"/></symbol>
+    <symbol id="logout" viewBox="0 0 24 24"><path d="M10 3H4V21H10M9 12H22M17 7 22 12 17 17"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12H21"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 68 42" aria-hidden="true">
+          <path d="M31 8a15 15 0 1 0 1 25L44 20M37 34a15 15 0 1 0-1-25L24 22"/>
+        </svg>
+        <span>Career<span>Connect</span></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/internships/">Find Internships</a>
+        <a class="selected" href="/company/dashboard/">For Employers</a>
+        <a href="/about/">About Us</a>
+      </nav>
+      <details class="account">
+        <summary aria-label="Account menu"><span class="avatar">BS</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div class="menu">
+          <a href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
+          <form action="/accounts/logout/" method="post">
+            <button type="submit" disabled title="Static preview"><svg class="icon" aria-hidden="true"><use href="#logout"/></svg> Log Out</button>
+          </form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel sidebar">
+      <div class="identity">
+        <span class="leaf" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#356b53" d="M5 34C4 15 14 6 36 4Q33 34 9 33L27 14Z"/><path stroke="#173c30" stroke-width="2" d="M4 37L24 16"/></svg></span>
+        <div><strong>Bloom Studio</strong><small>Employer Account</small></div>
+      </div>
+      <nav aria-label="Company">
+        <a href="/company/dashboard/"><svg class="icon" aria-hidden="true"><use href="#home"/></svg> Dashboard</a>
+        <a href="/company/internships/"><svg class="icon" aria-hidden="true"><use href="#case"/></svg> My Internships</a>
+        <a href="/company/dashboard/#recent"><svg class="icon" aria-hidden="true"><use href="#users"/></svg> Applicants</a>
+        <a class="selected" href="/company/profile/" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
+      </nav>
+    </aside>
+
+    <main class="edit-page">
+      <div class="welcome">
+        <h1>Edit Company Profile</h1>
+        <a class="back-profile" href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#right"/></svg>Back to Company Profile</a>
+      </div>
+      <div class="edit-grid">
+        <form class="panel profile-form" id="profile-form" method="post">
+          <div class="edit-heading">
+            <h2>Company details</h2>
+            <button type="reset" class="reset">Reset changes</button>
+          </div>
+          <div class="logo-editor">
+            <div class="logo-box"><span class="leaf" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#356b53" d="M5 34C4 15 14 6 36 4Q33 34 9 33L27 14Z"/><path stroke="#173c30" stroke-width="2" d="M4 37L24 16"/></svg></span></div>
+            <div>
+              <label class="file-button">Change logo
+                <input type="file" id="logo" name="logo" accept="image/png,image/jpeg,image/webp" aria-describedby="logo-hint logo-error">
+              </label>
+              <small id="logo-hint">PNG, JPG or WebP up to 2 MB</small>
+              <small role="alert" id="logo-error"></small>
+            </div>
+          </div>
+          <div class="fields">
+            <label class="full">Company name *
+              <input id="company-name" name="name" autocomplete="organization" required maxlength="90" value="Bloom Studio">
+            </label>
+            <label>Industry *
+              <input id="industry" name="industry" required maxlength="85" value="Marketing &amp; Advertising">
+            </label>
+            <label>Location *
+              <input id="location" name="location" required maxlength="100" value="Athens, Greece">
+            </label>
+            <label class="full">Website
+              <input id="website" name="website" type="url" autocomplete="url" placeholder="https://example.com" maxlength="250" value="https://bloomstudio.example">
+            </label>
+            <div class="full">
+              <label for="description">Company description *</label>
+              <textarea name="description" rows="6" required maxlength="1000" id="description" aria-describedby="length">We help brands tell their story through design and digital marketing. Our team in Athens brings designers, developers and marketers together to build websites and run campaigns.
+
+Interns work alongside a mentor, contribute to client projects and share their work at weekly team reviews.</textarea>
+              <small id="length"></small>
+            </div>
+          </div>
+          <div class="edit-actions">
+            <a class="button outline" href="/company/profile/">Cancel</a>
+            <button id="save" class="button" type="submit" disabled>Save changes</button>
+          </div>
+          <noscript>Enable JavaScript to preview changes.</noscript>
+        </form>
+
+        <aside id="preview-slot" aria-label="Profile preview">
+          <div class="panel preview-card" id="profile-card">
+            <div class="studio-cover" aria-hidden="true">
+          <svg viewBox="0 0 1120 175" preserveAspectRatio="xMidYMid slice">
+            <circle cx="801" cy="78" r="53" fill="#ffefc1"/>
+            <path fill="#cedcc8" d="M0 10Q120 9 295 130T681 124Q850 8 1120 20V180H0Z"/>
+            <path fill="#9ebba7" d="M0 63Q116 43 250 122T561 150Q724 63 888 130T1120 108V180H0Z"/>
+            <path fill="#69937c" d="M0 138Q90 62 282 160T666 152Q789 114 925 83T1120 61V180H0Z"/>
+            <path fill="#396e57" d="M440 180Q559 104 712 131T943 123Q1040 74 1120 92V180Z"/>
+            <path fill="#244f3e" d="M831 180Q947 108 1120 127V180Z"/>
+          </svg>
+        </div>
+            <div class="preview-content">
+              <div class="preview-head">
+                <div class="logo-box"><span class="leaf" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#356b53" d="M5 34C4 15 14 6 36 4Q33 34 9 33L27 14Z"/><path stroke="#173c30" stroke-width="2" d="M4 37L24 16"/></svg></span></div>
+                <span>Live preview</span>
+              </div>
+              <h2 id="show-company-name">Bloom Studio</h2>
+              <p id="show-industry">Marketing &amp; Advertising</p>
+              <div class="preview-line"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span id="show-location">Athens, Greece</span></div>
+              <div class="preview-line"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span id="show-website">bloomstudio.example</span></div>
+              <h3>About the company</h3>
+              <p id="show-description">We help brands tell their story through design and digital marketing. Our team in Athens brings designers, developers and marketers together to build websites and run campaigns.
+
+Interns work alongside a mentor, contribute to client projects and share their work at weekly team reviews.</p>
+            </div>
+          </div>
+          <small class="preview-note">Preview only. Changes stay on this page.</small>
+        </aside>
+      </div>
+      <dialog id="review" aria-labelledby="review-title" aria-describedby="review-note">
+        <h2 id="review-title">Review your changes</h2>
+        <p id="review-note">This is a preview. Nothing has been saved or published.</p>
+        <div id="review-slot"></div>
+        <form method="dialog" class="edit-actions">
+          <button type="submit" class="button" autofocus>Continue editing</button>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <script>
+    // P24 mock-up. No profile data is sent to the server or stored.
+    const byId = id => document.getElementById(id);
+    const editor = byId('profile-form');
+    const review = byId('review');
+    const logo = byId('logo');
+    const originalLogo = document.querySelector('.logo-box .leaf').cloneNode(true);
+    const fields = ['company-name', 'industry', 'location', 'website', 'description'];
+    const fallbacks = ['Company name', 'Industry', 'Location', '', 'Company description'];
+
+    function refresh() {
+      fields.forEach((id, i) => {
+        const input = byId(id);
+        const value = input.value.trim();
+        input.setCustomValidity(input.required && !value ? 'Please complete this field.' : '');
+        const target = byId('show-' + id);
+        if (id === 'website') {
+          const invalid = value && !/^https?:\/\//i.test(value);
+          if (invalid) input.setCustomValidity('Start the website address with https:// or http://.');
+          target.parentElement.hidden = !value;
+          target.textContent = value.replace(/^https?:\/\//i, '');
+        } else {
+          target.textContent = value || fallbacks[i];
+        }
+      });
+      byId('length').textContent = byId('description').value.length + ' / 1000';
+    }
+
+    function showLogo(node) {
+      document.querySelectorAll('.logo-box').forEach(box => box.replaceChildren(node.cloneNode(true)));
+    }
+    function invalidLogo() {
+      logo.value = '';
+      showLogo(originalLogo);
+      byId('logo-error').textContent = 'Choose a valid PNG, JPG or WebP image up to 2 MB.';
+    }
+    logo.addEventListener('change', async () => {
+      byId('logo-error').textContent = '';
+      const file = logo.files[0];
+      if (!file) return showLogo(originalLogo);
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024) {
+        return invalidLogo();
+      }
+      const image = new Image();
+      image.alt = 'Company logo';
+      const url = URL.createObjectURL(file);
+      image.src = url;
+      byId('save').disabled = true;
+      try {
+        await image.decode();
+        if (logo.files[0] === file) showLogo(image);
+      } catch {
+        if (logo.files[0] === file) invalidLogo();
+      } finally {
+        if (!logo.files.length || logo.files[0] === file) byId('save').disabled = false;
+        // Allow both preview images to finish loading first.
+        Promise.allSettled([...document.querySelectorAll('.logo-box img')].map(img => img.decode()))
+          .then(() => URL.revokeObjectURL(url));
+      }
+    });
+    editor.addEventListener('input', refresh);
+    editor.addEventListener('reset', () => {
+      showLogo(originalLogo);
+      byId('logo-error').textContent = '';
+      byId('save').disabled = false;
+      setTimeout(refresh, 0);
+    });
+    editor.addEventListener('submit', event => {
+      event.preventDefault();
+      refresh();
+      if (!editor.reportValidity()) return;
+      byId('review-slot').append(byId('profile-card'));
+      review.showModal();
+      review.scrollTop = 0;
+    });
+    review.addEventListener('close', () => byId('preview-slot').prepend(byId('profile-card')));
+    refresh();
+    byId('save').disabled = false;
+  </script>
+</body>
+</html>
