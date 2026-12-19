@@ -70,22 +70,22 @@
     <main>
       <header class="form-heading">
         <h1>Edit internship</h1>
-        <p id="role">Bloom Studio</p>
+        <p id="role">Digital Marketing Intern · Bloom Studio</p>
       </header>
 
-      <a id="return-link" href="/company/internships/">Back to My Internships</a>
+      <a id="return-link" href="/company/internships/" hidden>Back to My Internships</a>
       <!-- P19 is a static mockup. The employer comes from the company profile. -->
-      <form class="posting-form" id="edit-posting" method="post" hidden>
+      <form class="posting-form" id="edit-posting" method="post">
         <section class="panel form-section" aria-labelledby="basics">
-          <h2 id="basics"><svg class="icon" aria-hidden="true"><use href="#case"/></svg>Basic information</h2>
+          <h2 id="basics"><svg class="icon" aria-hidden="true"><use href="#case"></use></svg>Basic information</h2>
           <div class="basic-fields">
             <label class="wide">Internship title *
-              <input name="title" placeholder="e.g. Digital Marketing Intern" required>
+              <input name="title" placeholder="e.g. Digital Marketing Intern" required="" value="Digital Marketing Intern">
             </label>
             <label>Category *
-              <select name="category" required>
+              <select name="category" required="">
                 <option value="">Select category</option>
-                <option>Marketing</option>
+                <option selected>Marketing</option>
                 <option>HR</option>
                 <option>Finance</option>
                 <option>IT</option>
@@ -96,56 +96,56 @@
               </select>
             </label>
             <label>Location *
-              <input name="location" placeholder="e.g. Athens" required>
+              <input name="location" placeholder="e.g. Athens" required="" value="Athens">
             </label>
             <label>Work mode *
-              <select name="work_mode" required>
+              <select name="work_mode" required="">
                 <option value="">Select mode</option>
                 <option>On-site</option>
-                <option>Hybrid</option>
+                <option selected>Hybrid</option>
                 <option>Remote</option>
               </select>
             </label>
             <label>Employment type *
-              <select name="employment_type" required>
+              <select name="employment_type" required="">
                 <option value="">Select type</option>
-                <option>Full-time</option>
+                <option selected>Full-time</option>
                 <option>Part-time</option>
               </select>
             </label>
             <label>Duration *
-              <input name="duration" placeholder="e.g. 6 months" required>
+              <input name="duration" placeholder="e.g. 6 months" required="" value="6 months">
             </label>
             <label>Application deadline *
-              <input type="date" name="deadline" required>
+              <input type="date" name="deadline" required="" value="2027-01-22">
             </label>
             <label>Compensation *
-              <select name="compensation" required>
+              <select name="compensation" required="">
                 <option value="">Select payment</option>
-                <option>Paid</option>
+                <option selected>Paid</option>
                 <option>Unpaid</option>
               </select>
             </label>
             <label>Amount (€ per month)
-              <input name="amount" type="number" step="0.01" min="0.01" placeholder="e.g. 750" disabled>
+              <input name="amount" type="number" step="0.01" min="0.01" placeholder="e.g. 750" value="750">
             </label>
           </div>
         </section>
 
         <section class="panel form-section" aria-labelledby="description">
-          <h2 id="description"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg>Internship description</h2>
+          <h2 id="description"><svg class="icon" aria-hidden="true"><use href="#edit"></use></svg>Internship description</h2>
           <div class="description-fields">
             <label>Job description *
-              <textarea name="description" rows="2" placeholder="Introduce the team and the purpose of the role." required></textarea>
+              <textarea name="description" rows="2" placeholder="Introduce the team and the purpose of the role." required="">Join our marketing team and help plan digital campaigns for local brands.</textarea>
             </label>
             <label>Responsibilities *
-              <textarea name="responsibilities" rows="2" placeholder="What will the intern do on a typical day?" required></textarea>
+              <textarea name="responsibilities" rows="2" placeholder="What will the intern do on a typical day?" required="">Draft social posts, schedule content and track campaign results.</textarea>
             </label>
             <label>Required qualifications *
-              <textarea name="qualifications" rows="2" placeholder="List the skills or experience students need." required></textarea>
+              <textarea name="qualifications" rows="2" placeholder="List the skills or experience students need." required="">Strong writing skills and basic knowledge of social media.</textarea>
             </label>
             <label>Benefits
-              <textarea name="benefits" rows="2" placeholder="e.g. Mentoring, training or a travel allowance"></textarea>
+              <textarea name="benefits" rows="2" placeholder="e.g. Mentoring, training or a travel allowance">Weekly mentoring and access to design workshops.</textarea>
             </label>
           </div>
         </section>
@@ -154,7 +154,7 @@
           <small>* Required fields</small>
           <a class="cancel" href="/company/internships/">Cancel</a>
           <button type="submit" class="button" disabled>Save changes
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12L9 17L20 6"/></svg>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12L9 17L20 6"></path></svg>
           </button>
         </div>
       </form>
@@ -169,124 +169,555 @@
         </form>
         <a class="back-link" href="/company/internships/">Discard and return to My Internships</a>
       </dialog>
+      <noscript>Static preview of example 1. Enable JavaScript for other examples and controls.</noscript>
     </main>
   </div>
+
+  <!-- Native HTML templates contain the other fictional examples.
+       The first example above is visible even without JavaScript. -->
+  <template id="example-2">
+      <header class="form-heading">
+        <h1>Edit internship</h1>
+        <p id="role">Web Developer Intern · Bloom Studio</p>
+      </header>
+
+      <a id="return-link" href="/company/internships/" hidden>Back to My Internships</a>
+      <!-- P19 is a static mockup. The employer comes from the company profile. -->
+      <form class="posting-form" id="edit-posting" method="post">
+        <section class="panel form-section" aria-labelledby="basics">
+          <h2 id="basics"><svg class="icon" aria-hidden="true"><use href="#case"></use></svg>Basic information</h2>
+          <div class="basic-fields">
+            <label class="wide">Internship title *
+              <input name="title" placeholder="e.g. Digital Marketing Intern" required="" value="Web Developer Intern">
+            </label>
+            <label>Category *
+              <select name="category" required="">
+                <option value="">Select category</option>
+                <option>Marketing</option>
+                <option>HR</option>
+                <option>Finance</option>
+                <option selected>IT</option>
+                <option>Business Analytics</option>
+                <option>Operations</option>
+                <option>Sales</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Location *
+              <input name="location" placeholder="e.g. Athens" required="" value="Thessaloniki">
+            </label>
+            <label>Work mode *
+              <select name="work_mode" required="">
+                <option value="">Select mode</option>
+                <option>On-site</option>
+                <option>Hybrid</option>
+                <option selected>Remote</option>
+              </select>
+            </label>
+            <label>Employment type *
+              <select name="employment_type" required="">
+                <option value="">Select type</option>
+                <option selected>Full-time</option>
+                <option>Part-time</option>
+              </select>
+            </label>
+            <label>Duration *
+              <input name="duration" placeholder="e.g. 6 months" required="" value="6 months">
+            </label>
+            <label>Application deadline *
+              <input type="date" name="deadline" required="" value="2027-02-05">
+            </label>
+            <label>Compensation *
+              <select name="compensation" required="">
+                <option value="">Select payment</option>
+                <option selected>Paid</option>
+                <option>Unpaid</option>
+              </select>
+            </label>
+            <label>Amount (€ per month)
+              <input name="amount" type="number" step="0.01" min="0.01" placeholder="e.g. 750" value="850">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel form-section" aria-labelledby="description">
+          <h2 id="description"><svg class="icon" aria-hidden="true"><use href="#edit"></use></svg>Internship description</h2>
+          <div class="description-fields">
+            <label>Job description *
+              <textarea name="description" rows="2" placeholder="Introduce the team and the purpose of the role." required="">Build accessible web pages with our development team.</textarea>
+            </label>
+            <label>Responsibilities *
+              <textarea name="responsibilities" rows="2" placeholder="What will the intern do on a typical day?" required="">Create reusable components, fix bugs and test mobile layouts.</textarea>
+            </label>
+            <label>Required qualifications *
+              <textarea name="qualifications" rows="2" placeholder="List the skills or experience students need." required="">Familiarity with HTML, CSS, JavaScript and Git.</textarea>
+            </label>
+            <label>Benefits
+              <textarea name="benefits" rows="2" placeholder="e.g. Mentoring, training or a travel allowance">Remote work and weekly code reviews.</textarea>
+            </label>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <small>* Required fields</small>
+          <a class="cancel" href="/company/internships/">Cancel</a>
+          <button type="submit" class="button" disabled>Save changes
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12L9 17L20 6"></path></svg>
+          </button>
+        </div>
+      </form>
+
+      <dialog id="preview" aria-labelledby="preview-title">
+        <small>Editing preview · Bloom Studio</small>
+        <h2 id="preview-title">Review your changes</h2>
+        <dl id="changes"></dl>
+        <p>This is a demo. Changes are not saved to the database.</p>
+        <form method="dialog">
+          <button class="button">Continue editing</button>
+        </form>
+        <a class="back-link" href="/company/internships/">Discard and return to My Internships</a>
+      </dialog>
+  </template>
+
+  <template id="example-3">
+      <header class="form-heading">
+        <h1>Edit internship</h1>
+        <p id="role">HR Intern · Bloom Studio</p>
+      </header>
+
+      <a id="return-link" href="/company/internships/" hidden>Back to My Internships</a>
+      <!-- P19 is a static mockup. The employer comes from the company profile. -->
+      <form class="posting-form" id="edit-posting" method="post">
+        <section class="panel form-section" aria-labelledby="basics">
+          <h2 id="basics"><svg class="icon" aria-hidden="true"><use href="#case"></use></svg>Basic information</h2>
+          <div class="basic-fields">
+            <label class="wide">Internship title *
+              <input name="title" placeholder="e.g. Digital Marketing Intern" required="" value="HR Intern">
+            </label>
+            <label>Category *
+              <select name="category" required="">
+                <option value="">Select category</option>
+                <option>Marketing</option>
+                <option selected>HR</option>
+                <option>Finance</option>
+                <option>IT</option>
+                <option>Business Analytics</option>
+                <option>Operations</option>
+                <option>Sales</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Location *
+              <input name="location" placeholder="e.g. Athens" required="" value="Athens">
+            </label>
+            <label>Work mode *
+              <select name="work_mode" required="">
+                <option value="">Select mode</option>
+                <option selected>On-site</option>
+                <option>Hybrid</option>
+                <option>Remote</option>
+              </select>
+            </label>
+            <label>Employment type *
+              <select name="employment_type" required="">
+                <option value="">Select type</option>
+                <option>Full-time</option>
+                <option selected>Part-time</option>
+              </select>
+            </label>
+            <label>Duration *
+              <input name="duration" placeholder="e.g. 6 months" required="" value="3 months">
+            </label>
+            <label>Application deadline *
+              <input type="date" name="deadline" required="" value="2027-01-31">
+            </label>
+            <label>Compensation *
+              <select name="compensation" required="">
+                <option value="">Select payment</option>
+                <option selected>Paid</option>
+                <option>Unpaid</option>
+              </select>
+            </label>
+            <label>Amount (€ per month)
+              <input name="amount" type="number" step="0.01" min="0.01" placeholder="e.g. 750" value="450">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel form-section" aria-labelledby="description">
+          <h2 id="description"><svg class="icon" aria-hidden="true"><use href="#edit"></use></svg>Internship description</h2>
+          <div class="description-fields">
+            <label>Job description *
+              <textarea name="description" rows="2" placeholder="Introduce the team and the purpose of the role." required="">Help new team members settle in at Bloom Studio.</textarea>
+            </label>
+            <label>Responsibilities *
+              <textarea name="responsibilities" rows="2" placeholder="What will the intern do on a typical day?" required="">Coordinate interviews and prepare onboarding materials.</textarea>
+            </label>
+            <label>Required qualifications *
+              <textarea name="qualifications" rows="2" placeholder="List the skills or experience students need." required="">Organisational skills and an interest in recruitment.</textarea>
+            </label>
+            <label>Benefits
+              <textarea name="benefits" rows="2" placeholder="e.g. Mentoring, training or a travel allowance">Flexible hours and a dedicated mentor.</textarea>
+            </label>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <small>* Required fields</small>
+          <a class="cancel" href="/company/internships/">Cancel</a>
+          <button type="submit" class="button" disabled>Save changes
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12L9 17L20 6"></path></svg>
+          </button>
+        </div>
+      </form>
+
+      <dialog id="preview" aria-labelledby="preview-title">
+        <small>Editing preview · Bloom Studio</small>
+        <h2 id="preview-title">Review your changes</h2>
+        <dl id="changes"></dl>
+        <p>This is a demo. Changes are not saved to the database.</p>
+        <form method="dialog">
+          <button class="button">Continue editing</button>
+        </form>
+        <a class="back-link" href="/company/internships/">Discard and return to My Internships</a>
+      </dialog>
+  </template>
+
+  <template id="example-4">
+      <header class="form-heading">
+        <h1>Edit internship</h1>
+        <p id="role">Graphic Design Intern · Bloom Studio</p>
+      </header>
+
+      <a id="return-link" href="/company/internships/" hidden>Back to My Internships</a>
+      <!-- P19 is a static mockup. The employer comes from the company profile. -->
+      <form class="posting-form" id="edit-posting" method="post">
+        <section class="panel form-section" aria-labelledby="basics">
+          <h2 id="basics"><svg class="icon" aria-hidden="true"><use href="#case"></use></svg>Basic information</h2>
+          <div class="basic-fields">
+            <label class="wide">Internship title *
+              <input name="title" placeholder="e.g. Digital Marketing Intern" required="" value="Graphic Design Intern">
+            </label>
+            <label>Category *
+              <select name="category" required="">
+                <option value="">Select category</option>
+                <option>Marketing</option>
+                <option>HR</option>
+                <option>Finance</option>
+                <option>IT</option>
+                <option>Business Analytics</option>
+                <option>Operations</option>
+                <option>Sales</option>
+                <option selected>Other</option>
+              </select>
+            </label>
+            <label>Location *
+              <input name="location" placeholder="e.g. Athens" required="" value="Athens">
+            </label>
+            <label>Work mode *
+              <select name="work_mode" required="">
+                <option value="">Select mode</option>
+                <option>On-site</option>
+                <option selected>Hybrid</option>
+                <option>Remote</option>
+              </select>
+            </label>
+            <label>Employment type *
+              <select name="employment_type" required="">
+                <option value="">Select type</option>
+                <option>Full-time</option>
+                <option selected>Part-time</option>
+              </select>
+            </label>
+            <label>Duration *
+              <input name="duration" placeholder="e.g. 6 months" required="" value="4 months">
+            </label>
+            <label>Application deadline *
+              <input type="date" name="deadline" required="" value="2027-01-15">
+            </label>
+            <label>Compensation *
+              <select name="compensation" required="">
+                <option value="">Select payment</option>
+                <option selected>Paid</option>
+                <option>Unpaid</option>
+              </select>
+            </label>
+            <label>Amount (€ per month)
+              <input name="amount" type="number" step="0.01" min="0.01" placeholder="e.g. 750" value="500">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel form-section" aria-labelledby="description">
+          <h2 id="description"><svg class="icon" aria-hidden="true"><use href="#edit"></use></svg>Internship description</h2>
+          <div class="description-fields">
+            <label>Job description *
+              <textarea name="description" rows="2" placeholder="Introduce the team and the purpose of the role." required="">Design campaign materials for print and digital channels.</textarea>
+            </label>
+            <label>Responsibilities *
+              <textarea name="responsibilities" rows="2" placeholder="What will the intern do on a typical day?" required="">Create layouts, resize assets and refine brand guidelines.</textarea>
+            </label>
+            <label>Required qualifications *
+              <textarea name="qualifications" rows="2" placeholder="List the skills or experience students need." required="">A small design portfolio and basic Figma skills.</textarea>
+            </label>
+            <label>Benefits
+              <textarea name="benefits" rows="2" placeholder="e.g. Mentoring, training or a travel allowance">Portfolio reviews and access to design software.</textarea>
+            </label>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <small>* Required fields</small>
+          <a class="cancel" href="/company/internships/">Cancel</a>
+          <button type="submit" class="button" disabled>Save changes
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12L9 17L20 6"></path></svg>
+          </button>
+        </div>
+      </form>
+
+      <dialog id="preview" aria-labelledby="preview-title">
+        <small>Editing preview · Bloom Studio</small>
+        <h2 id="preview-title">Review your changes</h2>
+        <dl id="changes"></dl>
+        <p>This is a demo. Changes are not saved to the database.</p>
+        <form method="dialog">
+          <button class="button">Continue editing</button>
+        </form>
+        <a class="back-link" href="/company/internships/">Discard and return to My Internships</a>
+      </dialog>
+  </template>
+
+  <template id="example-5">
+      <header class="form-heading">
+        <h1>Edit internship</h1>
+        <p id="role">Finance Intern · Bloom Studio</p>
+      </header>
+
+      <a id="return-link" href="/company/internships/" hidden>Back to My Internships</a>
+      <!-- P19 is a static mockup. The employer comes from the company profile. -->
+      <form class="posting-form" id="edit-posting" method="post">
+        <section class="panel form-section" aria-labelledby="basics">
+          <h2 id="basics"><svg class="icon" aria-hidden="true"><use href="#case"></use></svg>Basic information</h2>
+          <div class="basic-fields">
+            <label class="wide">Internship title *
+              <input name="title" placeholder="e.g. Digital Marketing Intern" required="" value="Finance Intern">
+            </label>
+            <label>Category *
+              <select name="category" required="">
+                <option value="">Select category</option>
+                <option>Marketing</option>
+                <option>HR</option>
+                <option selected>Finance</option>
+                <option>IT</option>
+                <option>Business Analytics</option>
+                <option>Operations</option>
+                <option>Sales</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Location *
+              <input name="location" placeholder="e.g. Athens" required="" value="Piraeus">
+            </label>
+            <label>Work mode *
+              <select name="work_mode" required="">
+                <option value="">Select mode</option>
+                <option selected>On-site</option>
+                <option>Hybrid</option>
+                <option>Remote</option>
+              </select>
+            </label>
+            <label>Employment type *
+              <select name="employment_type" required="">
+                <option value="">Select type</option>
+                <option selected>Full-time</option>
+                <option>Part-time</option>
+              </select>
+            </label>
+            <label>Duration *
+              <input name="duration" placeholder="e.g. 6 months" required="" value="6 months">
+            </label>
+            <label>Application deadline *
+              <input type="date" name="deadline" required="" value="2027-02-12">
+            </label>
+            <label>Compensation *
+              <select name="compensation" required="">
+                <option value="">Select payment</option>
+                <option selected>Paid</option>
+                <option>Unpaid</option>
+              </select>
+            </label>
+            <label>Amount (€ per month)
+              <input name="amount" type="number" step="0.01" min="0.01" placeholder="e.g. 750" value="800">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel form-section" aria-labelledby="description">
+          <h2 id="description"><svg class="icon" aria-hidden="true"><use href="#edit"></use></svg>Internship description</h2>
+          <div class="description-fields">
+            <label>Job description *
+              <textarea name="description" rows="2" placeholder="Introduce the team and the purpose of the role." required="">Work with our finance team on monthly spending reports.</textarea>
+            </label>
+            <label>Responsibilities *
+              <textarea name="responsibilities" rows="2" placeholder="What will the intern do on a typical day?" required="">Check invoices, reconcile expenses and update spreadsheets.</textarea>
+            </label>
+            <label>Required qualifications *
+              <textarea name="qualifications" rows="2" placeholder="List the skills or experience students need." required="">Excel skills and a basic understanding of accounting.</textarea>
+            </label>
+            <label>Benefits
+              <textarea name="benefits" rows="2" placeholder="e.g. Mentoring, training or a travel allowance">Travel allowance and training in accounting software.</textarea>
+            </label>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <small>* Required fields</small>
+          <a class="cancel" href="/company/internships/">Cancel</a>
+          <button type="submit" class="button" disabled>Save changes
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12L9 17L20 6"></path></svg>
+          </button>
+        </div>
+      </form>
+
+      <dialog id="preview" aria-labelledby="preview-title">
+        <small>Editing preview · Bloom Studio</small>
+        <h2 id="preview-title">Review your changes</h2>
+        <dl id="changes"></dl>
+        <p>This is a demo. Changes are not saved to the database.</p>
+        <form method="dialog">
+          <button class="button">Continue editing</button>
+        </form>
+        <a class="back-link" href="/company/internships/">Discard and return to My Internships</a>
+      </dialog>
+  </template>
+
+  <template id="example-6">
+      <header class="form-heading">
+        <h1>Edit internship</h1>
+        <p id="role">Data Analyst Intern · Bloom Studio</p>
+      </header>
+
+      <a id="return-link" href="/company/internships/" hidden>Back to My Internships</a>
+      <!-- P19 is a static mockup. The employer comes from the company profile. -->
+      <form class="posting-form" id="edit-posting" method="post">
+        <section class="panel form-section" aria-labelledby="basics">
+          <h2 id="basics"><svg class="icon" aria-hidden="true"><use href="#case"></use></svg>Basic information</h2>
+          <div class="basic-fields">
+            <label class="wide">Internship title *
+              <input name="title" placeholder="e.g. Digital Marketing Intern" required="" value="Data Analyst Intern">
+            </label>
+            <label>Category *
+              <select name="category" required="">
+                <option value="">Select category</option>
+                <option>Marketing</option>
+                <option>HR</option>
+                <option>Finance</option>
+                <option>IT</option>
+                <option selected>Business Analytics</option>
+                <option>Operations</option>
+                <option>Sales</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Location *
+              <input name="location" placeholder="e.g. Athens" required="" value="Athens">
+            </label>
+            <label>Work mode *
+              <select name="work_mode" required="">
+                <option value="">Select mode</option>
+                <option>On-site</option>
+                <option>Hybrid</option>
+                <option selected>Remote</option>
+              </select>
+            </label>
+            <label>Employment type *
+              <select name="employment_type" required="">
+                <option value="">Select type</option>
+                <option>Full-time</option>
+                <option selected>Part-time</option>
+              </select>
+            </label>
+            <label>Duration *
+              <input name="duration" placeholder="e.g. 6 months" required="" value="3 months">
+            </label>
+            <label>Application deadline *
+              <input type="date" name="deadline" required="" value="2026-11-30">
+            </label>
+            <label>Compensation *
+              <select name="compensation" required="">
+                <option value="">Select payment</option>
+                <option selected>Paid</option>
+                <option>Unpaid</option>
+              </select>
+            </label>
+            <label>Amount (€ per month)
+              <input name="amount" type="number" step="0.01" min="0.01" placeholder="e.g. 750" value="400">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel form-section" aria-labelledby="description">
+          <h2 id="description"><svg class="icon" aria-hidden="true"><use href="#edit"></use></svg>Internship description</h2>
+          <div class="description-fields">
+            <label>Job description *
+              <textarea name="description" rows="2" placeholder="Introduce the team and the purpose of the role." required="">Explore marketing data to understand audience behaviour.</textarea>
+            </label>
+            <label>Responsibilities *
+              <textarea name="responsibilities" rows="2" placeholder="What will the intern do on a typical day?" required="">Clean datasets and create charts for campaign reports.</textarea>
+            </label>
+            <label>Required qualifications *
+              <textarea name="qualifications" rows="2" placeholder="List the skills or experience students need." required="">Basic SQL and spreadsheet skills.</textarea>
+            </label>
+            <label>Benefits
+              <textarea name="benefits" rows="2" placeholder="e.g. Mentoring, training or a travel allowance">Remote work and individual feedback on each report.</textarea>
+            </label>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <small>* Required fields</small>
+          <a class="cancel" href="/company/internships/">Cancel</a>
+          <button type="submit" class="button" disabled>Save changes
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12L9 17L20 6"></path></svg>
+          </button>
+        </div>
+      </form>
+
+      <dialog id="preview" aria-labelledby="preview-title">
+        <small>Editing preview · Bloom Studio</small>
+        <h2 id="preview-title">Review your changes</h2>
+        <dl id="changes"></dl>
+        <p>This is a demo. Changes are not saved to the database.</p>
+        <form method="dialog">
+          <button class="button">Continue editing</button>
+        </form>
+        <a class="back-link" href="/company/internships/">Discard and return to My Internships</a>
+      </dialog>
+  </template>
+
+  <template id="example-missing">
+      <header class="form-heading">
+        <h1>Edit internship</h1>
+        <p id="role">This posting is unavailable. Choose a position from My Internships.</p>
+      </header>
+
+      <a id="return-link" href="/company/internships/">Back to My Internships</a>
+  </template>
+
   <script>
-    // The six example postings use the same IDs as the links on My Internships.
-    const postings = {
-      "1": {
-        "title": "Digital Marketing Intern",
-        "category": "Marketing",
-        "location": "Athens",
-        "work_mode": "Hybrid",
-        "employment_type": "Full-time",
-        "duration": "6 months",
-        "deadline": "2027-01-22",
-        "compensation": "Paid",
-        "amount": "750",
-        "description": "Join our marketing team and help plan digital campaigns for local brands.",
-        "responsibilities": "Draft social posts, schedule content and track campaign results.",
-        "qualifications": "Strong writing skills and basic knowledge of social media.",
-        "benefits": "Weekly mentoring and access to design workshops."
-      },
-      "2": {
-        "title": "Web Developer Intern",
-        "category": "IT",
-        "location": "Thessaloniki",
-        "work_mode": "Remote",
-        "employment_type": "Full-time",
-        "duration": "6 months",
-        "deadline": "2027-02-05",
-        "compensation": "Paid",
-        "amount": "850",
-        "description": "Build accessible web pages with our development team.",
-        "responsibilities": "Create reusable components, fix bugs and test mobile layouts.",
-        "qualifications": "Familiarity with HTML, CSS, JavaScript and Git.",
-        "benefits": "Remote work and weekly code reviews."
-      },
-      "3": {
-        "title": "HR Intern",
-        "category": "HR",
-        "location": "Athens",
-        "work_mode": "On-site",
-        "employment_type": "Part-time",
-        "duration": "3 months",
-        "deadline": "2027-01-31",
-        "compensation": "Paid",
-        "amount": "450",
-        "description": "Help new team members settle in at Bloom Studio.",
-        "responsibilities": "Coordinate interviews and prepare onboarding materials.",
-        "qualifications": "Organisational skills and an interest in recruitment.",
-        "benefits": "Flexible hours and a dedicated mentor."
-      },
-      "4": {
-        "title": "Graphic Design Intern",
-        "category": "Other",
-        "location": "Athens",
-        "work_mode": "Hybrid",
-        "employment_type": "Part-time",
-        "duration": "4 months",
-        "deadline": "2027-01-15",
-        "compensation": "Paid",
-        "amount": "500",
-        "description": "Design campaign materials for print and digital channels.",
-        "responsibilities": "Create layouts, resize assets and refine brand guidelines.",
-        "qualifications": "A small design portfolio and basic Figma skills.",
-        "benefits": "Portfolio reviews and access to design software."
-      },
-      "5": {
-        "title": "Finance Intern",
-        "category": "Finance",
-        "location": "Piraeus",
-        "work_mode": "On-site",
-        "employment_type": "Full-time",
-        "duration": "6 months",
-        "deadline": "2027-02-12",
-        "compensation": "Paid",
-        "amount": "800",
-        "description": "Work with our finance team on monthly spending reports.",
-        "responsibilities": "Check invoices, reconcile expenses and update spreadsheets.",
-        "qualifications": "Excel skills and a basic understanding of accounting.",
-        "benefits": "Travel allowance and training in accounting software."
-      },
-      "6": {
-        "title": "Data Analyst Intern",
-        "category": "Business Analytics",
-        "location": "Athens",
-        "work_mode": "Remote",
-        "employment_type": "Part-time",
-        "duration": "3 months",
-        "deadline": "2026-11-30",
-        "compensation": "Paid",
-        "amount": "400",
-        "description": "Explore marketing data to understand audience behaviour.",
-        "responsibilities": "Clean datasets and create charts for campaign reports.",
-        "qualifications": "Basic SQL and spreadsheet skills.",
-        "benefits": "Remote work and individual feedback on each report."
-      }
-    };
-
-    // Example: /company/internships/1/edit/ identifies the first posting.
-    const match = window.location.pathname.match(/internships\/(\d+)\/edit\/?$/);
-    const posting = match && postings[match[1]];
-    const heading = document.getElementById('role');
-
-    if (posting) {
-      heading.textContent = posting.title + ' · Bloom Studio';
-      document.getElementById('return-link').hidden = true;
-      showEditor(posting);
-    } else {
-      heading.textContent = 'This posting is unavailable. Choose a position from My Internships.';
+    // Select prewritten HTML by the numeric ID in the existing Django URL.
+    const match = location.pathname.match(/internships\/(\d+)\/edit\/?$/);
+    const exampleId = match ? Number(match[1]) : 0;
+    if (exampleId !== 1) {
+      const example = document.getElementById('example-' + exampleId)
+        || document.getElementById('example-missing');
+      document.querySelector('main').replaceChildren(example.content.cloneNode(true));
     }
-
-    function showEditor(original) {
-      const form = document.getElementById('edit-posting');
+    const form = document.getElementById('edit-posting');
+    if (form) {
       const fields = form.elements;
       const preview = document.getElementById('preview');
-
-      for (const [name, value] of Object.entries(original)) {
-        fields.namedItem(name).value = value;
-      }
+      const original = Object.fromEntries(new FormData(form));
 
       function updateAmount() {
         fields.amount.disabled = fields.compensation.value !== 'Paid';
@@ -323,8 +754,7 @@
           changes.childElementCount ? 'Review your changes' : 'No changes yet';
         preview.showModal();
       });
-      form.hidden = false;
-      form.querySelector('button').disabled = false;
+      form.querySelector('button[type=submit]').disabled = false;
     }
   </script>
 </body>

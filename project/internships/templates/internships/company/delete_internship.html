@@ -63,12 +63,12 @@
 
     <main class="delete-page">
       <a class="back" href="/company/internships/">
-        <svg class="icon" aria-hidden="true"><use href="#back"/></svg>Back to My Internships
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg>Back to My Internships
       </a>
 
-      <section id="confirmation" class="panel" aria-labelledby="question" hidden>
+      <section id="confirmation" class="panel" aria-labelledby="question">
         <div class="delete-heading">
-          <span class="danger-icon"><svg class="icon" aria-hidden="true"><use href="#trash"/></svg></span>
+          <span class="danger-icon"><svg class="icon" aria-hidden="true"><use href="#trash"></use></svg></span>
           <div>
             <h1 id="question">Delete internship?</h1>
             <p>Check the posting details before you confirm.</p>
@@ -77,30 +77,30 @@
 
         <div class="job-summary">
           <div class="job-heading">
-            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#case"/></svg></span>
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#case"></use></svg></span>
             <div>
               <small>Bloom Studio</small>
-              <h2 id="job-title"></h2>
+              <h2 id="job-title">Digital Marketing Intern</h2>
             </div>
           </div>
           <dl>
             <div>
-              <dt><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Location</dt>
-              <dd id="location"></dd>
+              <dt><svg class="icon" aria-hidden="true"><use href="#pin"></use></svg>Location</dt>
+              <dd id="location">Athens · Hybrid</dd>
             </div>
             <div>
-              <dt><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Deadline</dt>
-              <dd id="deadline"></dd>
+              <dt><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg>Deadline</dt>
+              <dd id="deadline">Jan 22, 2027</dd>
             </div>
             <div>
-              <dt><svg class="icon" aria-hidden="true"><use href="#users"/></svg>Applications</dt>
-              <dd id="applications"></dd>
+              <dt><svg class="icon" aria-hidden="true"><use href="#users"></use></svg>Applications</dt>
+              <dd id="applications">10</dd>
             </div>
           </dl>
         </div>
 
         <div class="warning" id="consequences">
-          <svg class="icon" aria-hidden="true"><use href="#alert"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#alert"></use></svg>
           <div>
             <strong>This action can’t be undone.</strong>
             <p>Deleting this posting removes it from My Internships. Students will no longer be able to view it or apply.</p>
@@ -109,7 +109,7 @@
         <div class="delete-actions">
           <a class="button outline" href="/company/internships/">Cancel</a>
           <button type="button" class="button delete-button" id="confirm-delete" aria-describedby="consequences">
-            <svg class="icon" aria-hidden="true"><use href="#trash"/></svg>Delete internship
+            <svg class="icon" aria-hidden="true"><use href="#trash"></use></svg>Delete internship
           </button>
         </div>
       </section>
@@ -119,46 +119,342 @@
         <p id="result-message"></p>
         <a class="button" href="/company/internships/">Return to My Internships</a>
       </section>
-      <noscript>Enable JavaScript to preview this posting.</noscript>
+      <noscript>Static preview of example 1. Enable JavaScript for other examples and controls.</noscript>
     </main>
   </div>
 
+  <!-- Native HTML templates contain the other fictional examples.
+       The first example above is visible even without JavaScript. -->
+  <template id="example-2">
+      <a class="back" href="/company/internships/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg>Back to My Internships
+      </a>
+
+      <section id="confirmation" class="panel" aria-labelledby="question">
+        <div class="delete-heading">
+          <span class="danger-icon"><svg class="icon" aria-hidden="true"><use href="#trash"></use></svg></span>
+          <div>
+            <h1 id="question">Delete internship?</h1>
+            <p>Check the posting details before you confirm.</p>
+          </div>
+        </div>
+
+        <div class="job-summary">
+          <div class="job-heading">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#case"></use></svg></span>
+            <div>
+              <small>Bloom Studio</small>
+              <h2 id="job-title">Web Developer Intern</h2>
+            </div>
+          </div>
+          <dl>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#pin"></use></svg>Location</dt>
+              <dd id="location">Thessaloniki · Remote</dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg>Deadline</dt>
+              <dd id="deadline">Feb 5, 2027</dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#users"></use></svg>Applications</dt>
+              <dd id="applications">6</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="warning" id="consequences">
+          <svg class="icon" aria-hidden="true"><use href="#alert"></use></svg>
+          <div>
+            <strong>This action can’t be undone.</strong>
+            <p>Deleting this posting removes it from My Internships. Students will no longer be able to view it or apply.</p>
+          </div>
+        </div>
+        <div class="delete-actions">
+          <a class="button outline" href="/company/internships/">Cancel</a>
+          <button type="button" class="button delete-button" id="confirm-delete" aria-describedby="consequences">
+            <svg class="icon" aria-hidden="true"><use href="#trash"></use></svg>Delete internship
+          </button>
+        </div>
+      </section>
+
+      <section id="outcome" class="panel" hidden>
+        <h1 tabindex="-1" id="result-title">Deletion preview</h1>
+        <p id="result-message"></p>
+        <a class="button" href="/company/internships/">Return to My Internships</a>
+      </section>
+  </template>
+
+  <template id="example-3">
+      <a class="back" href="/company/internships/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg>Back to My Internships
+      </a>
+
+      <section id="confirmation" class="panel" aria-labelledby="question">
+        <div class="delete-heading">
+          <span class="danger-icon"><svg class="icon" aria-hidden="true"><use href="#trash"></use></svg></span>
+          <div>
+            <h1 id="question">Delete internship?</h1>
+            <p>Check the posting details before you confirm.</p>
+          </div>
+        </div>
+
+        <div class="job-summary">
+          <div class="job-heading">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#case"></use></svg></span>
+            <div>
+              <small>Bloom Studio</small>
+              <h2 id="job-title">HR Intern</h2>
+            </div>
+          </div>
+          <dl>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#pin"></use></svg>Location</dt>
+              <dd id="location">Athens · On-site</dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg>Deadline</dt>
+              <dd id="deadline">Jan 31, 2027</dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#users"></use></svg>Applications</dt>
+              <dd id="applications">4</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="warning" id="consequences">
+          <svg class="icon" aria-hidden="true"><use href="#alert"></use></svg>
+          <div>
+            <strong>This action can’t be undone.</strong>
+            <p>Deleting this posting removes it from My Internships. Students will no longer be able to view it or apply.</p>
+          </div>
+        </div>
+        <div class="delete-actions">
+          <a class="button outline" href="/company/internships/">Cancel</a>
+          <button type="button" class="button delete-button" id="confirm-delete" aria-describedby="consequences">
+            <svg class="icon" aria-hidden="true"><use href="#trash"></use></svg>Delete internship
+          </button>
+        </div>
+      </section>
+
+      <section id="outcome" class="panel" hidden>
+        <h1 tabindex="-1" id="result-title">Deletion preview</h1>
+        <p id="result-message"></p>
+        <a class="button" href="/company/internships/">Return to My Internships</a>
+      </section>
+  </template>
+
+  <template id="example-4">
+      <a class="back" href="/company/internships/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg>Back to My Internships
+      </a>
+
+      <section id="confirmation" class="panel" aria-labelledby="question">
+        <div class="delete-heading">
+          <span class="danger-icon"><svg class="icon" aria-hidden="true"><use href="#trash"></use></svg></span>
+          <div>
+            <h1 id="question">Delete internship?</h1>
+            <p>Check the posting details before you confirm.</p>
+          </div>
+        </div>
+
+        <div class="job-summary">
+          <div class="job-heading">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#case"></use></svg></span>
+            <div>
+              <small>Bloom Studio</small>
+              <h2 id="job-title">Graphic Design Intern</h2>
+            </div>
+          </div>
+          <dl>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#pin"></use></svg>Location</dt>
+              <dd id="location">Athens · Hybrid</dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg>Deadline</dt>
+              <dd id="deadline">Jan 15, 2027</dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#users"></use></svg>Applications</dt>
+              <dd id="applications">2</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="warning" id="consequences">
+          <svg class="icon" aria-hidden="true"><use href="#alert"></use></svg>
+          <div>
+            <strong>This action can’t be undone.</strong>
+            <p>Deleting this posting removes it from My Internships. Students will no longer be able to view it or apply.</p>
+          </div>
+        </div>
+        <div class="delete-actions">
+          <a class="button outline" href="/company/internships/">Cancel</a>
+          <button type="button" class="button delete-button" id="confirm-delete" aria-describedby="consequences">
+            <svg class="icon" aria-hidden="true"><use href="#trash"></use></svg>Delete internship
+          </button>
+        </div>
+      </section>
+
+      <section id="outcome" class="panel" hidden>
+        <h1 tabindex="-1" id="result-title">Deletion preview</h1>
+        <p id="result-message"></p>
+        <a class="button" href="/company/internships/">Return to My Internships</a>
+      </section>
+  </template>
+
+  <template id="example-5">
+      <a class="back" href="/company/internships/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg>Back to My Internships
+      </a>
+
+      <section id="confirmation" class="panel" aria-labelledby="question">
+        <div class="delete-heading">
+          <span class="danger-icon"><svg class="icon" aria-hidden="true"><use href="#trash"></use></svg></span>
+          <div>
+            <h1 id="question">Delete internship?</h1>
+            <p>Check the posting details before you confirm.</p>
+          </div>
+        </div>
+
+        <div class="job-summary">
+          <div class="job-heading">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#case"></use></svg></span>
+            <div>
+              <small>Bloom Studio</small>
+              <h2 id="job-title">Finance Intern</h2>
+            </div>
+          </div>
+          <dl>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#pin"></use></svg>Location</dt>
+              <dd id="location">Piraeus · On-site</dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg>Deadline</dt>
+              <dd id="deadline">Feb 12, 2027</dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#users"></use></svg>Applications</dt>
+              <dd id="applications">0</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="warning" id="consequences">
+          <svg class="icon" aria-hidden="true"><use href="#alert"></use></svg>
+          <div>
+            <strong>This action can’t be undone.</strong>
+            <p>Deleting this posting removes it from My Internships. Students will no longer be able to view it or apply.</p>
+          </div>
+        </div>
+        <div class="delete-actions">
+          <a class="button outline" href="/company/internships/">Cancel</a>
+          <button type="button" class="button delete-button" id="confirm-delete" aria-describedby="consequences">
+            <svg class="icon" aria-hidden="true"><use href="#trash"></use></svg>Delete internship
+          </button>
+        </div>
+      </section>
+
+      <section id="outcome" class="panel" hidden>
+        <h1 tabindex="-1" id="result-title">Deletion preview</h1>
+        <p id="result-message"></p>
+        <a class="button" href="/company/internships/">Return to My Internships</a>
+      </section>
+  </template>
+
+  <template id="example-6">
+      <a class="back" href="/company/internships/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg>Back to My Internships
+      </a>
+
+      <section id="confirmation" class="panel" aria-labelledby="question">
+        <div class="delete-heading">
+          <span class="danger-icon"><svg class="icon" aria-hidden="true"><use href="#trash"></use></svg></span>
+          <div>
+            <h1 id="question">Delete internship?</h1>
+            <p>Check the posting details before you confirm.</p>
+          </div>
+        </div>
+
+        <div class="job-summary">
+          <div class="job-heading">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#case"></use></svg></span>
+            <div>
+              <small>Bloom Studio</small>
+              <h2 id="job-title">Data Analyst Intern</h2>
+            </div>
+          </div>
+          <dl>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#pin"></use></svg>Location</dt>
+              <dd id="location">Athens · Remote</dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg>Deadline</dt>
+              <dd id="deadline">Nov 30, 2026</dd>
+            </div>
+            <div>
+              <dt><svg class="icon" aria-hidden="true"><use href="#users"></use></svg>Applications</dt>
+              <dd id="applications">2</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="warning" id="consequences">
+          <svg class="icon" aria-hidden="true"><use href="#alert"></use></svg>
+          <div>
+            <strong>This action can’t be undone.</strong>
+            <p>Deleting this posting removes it from My Internships. Students will no longer be able to view it or apply.</p>
+          </div>
+        </div>
+        <div class="delete-actions">
+          <a class="button outline" href="/company/internships/">Cancel</a>
+          <button type="button" class="button delete-button" id="confirm-delete" aria-describedby="consequences">
+            <svg class="icon" aria-hidden="true"><use href="#trash"></use></svg>Delete internship
+          </button>
+        </div>
+      </section>
+
+      <section id="outcome" class="panel" hidden>
+        <h1 tabindex="-1" id="result-title">Deletion preview</h1>
+        <p id="result-message"></p>
+        <a class="button" href="/company/internships/">Return to My Internships</a>
+      </section>
+  </template>
+
+  <template id="example-missing">
+      <a class="back" href="/company/internships/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg>Back to My Internships
+      </a>
+
+      <section id="outcome" class="panel">
+        <h1 tabindex="-1" id="result-title">Posting unavailable</h1>
+        <p id="result-message">Choose a posting from My Internships to continue.</p>
+        <a class="button" href="/company/internships/">Return to My Internships</a>
+      </section>
+  </template>
+
   <script>
-    // The sample postings match the IDs used on My Internships (P17).
-    const postings = {
-      1: { title: 'Digital Marketing Intern', city: 'Athens', mode: 'Hybrid', deadline: 'Jan 22, 2027', applications: 10 },
-      2: { title: 'Web Developer Intern', city: 'Thessaloniki', mode: 'Remote', deadline: 'Feb 5, 2027', applications: 6 },
-      3: { title: 'HR Intern', city: 'Athens', mode: 'On-site', deadline: 'Jan 31, 2027', applications: 4 },
-      4: { title: 'Graphic Design Intern', city: 'Athens', mode: 'Hybrid', deadline: 'Jan 15, 2027', applications: 2 },
-      5: { title: 'Finance Intern', city: 'Piraeus', mode: 'On-site', deadline: 'Feb 12, 2027', applications: 0 },
-      6: { title: 'Data Analyst Intern', city: 'Athens', mode: 'Remote', deadline: 'Nov 30, 2026', applications: 2 }
-    };
-
-    const match = window.location.pathname.match(/internships\/(\d+)\/delete\/?$/);
-    const posting = match && postings[match[1]];
-    const confirmation = document.getElementById('confirmation');
-    const outcome = document.getElementById('outcome');
-    const resultTitle = document.getElementById('result-title');
-    const message = document.getElementById('result-message');
-
-    if (!posting) {
-      resultTitle.textContent = 'Posting unavailable';
-      message.textContent = 'Choose a posting from My Internships to continue.';
-      outcome.hidden = false;
-    } else {
-      document.getElementById('job-title').textContent = posting.title;
-      document.getElementById('location').textContent = posting.city + ' · ' + posting.mode;
-      document.getElementById('deadline').textContent = posting.deadline;
-      document.getElementById('applications').textContent = posting.applications;
-      confirmation.hidden = false;
-
-      // Static mockup only. Never send a deletion request or alter the list.
-      document.getElementById('confirm-delete').addEventListener('click', function () {
-        confirmation.hidden = true;
-        message.textContent = 'You confirmed deletion of “' + posting.title +
-          '” in this demo. The posting and its applications are unchanged.';
-        outcome.hidden = false;
-        resultTitle.focus();
+    // Select prewritten HTML by the numeric ID in the existing Django URL.
+    const match = location.pathname.match(/internships\/(\d+)\/delete\/?$/);
+    const exampleId = match ? Number(match[1]) : 0;
+    if (exampleId !== 1) {
+      const example = document.getElementById('example-' + exampleId)
+        || document.getElementById('example-missing');
+      document.querySelector('main').replaceChildren(example.content.cloneNode(true));
+    }
+    const confirmButton = document.getElementById('confirm-delete');
+    if (confirmButton) {
+      confirmButton.addEventListener('click', () => {
+        const title = document.getElementById('job-title').textContent;
+        document.getElementById('confirmation').hidden = true;
+        document.getElementById('result-message').textContent =
+          'You confirmed deletion of “' + title + '” in this demo. The posting and its applications are unchanged.';
+        document.getElementById('outcome').hidden = false;
+        document.getElementById('result-title').focus();
       });
     }
   </script>

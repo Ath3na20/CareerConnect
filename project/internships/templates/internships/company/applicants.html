@@ -62,10 +62,464 @@
       <div class="welcome">
         <div>
           <h1>Applicants</h1>
-          <p id="summary"></p>
+          <p id="summary">Athens · Hybrid · 3 pending</p>
         </div>
         <label class="picker">Internship
-          <select id="posting"></select>
+          <select id="posting">
+            <option value="1" selected>Digital Marketing Intern</option>
+            <option value="2">Web Developer Intern</option>
+            <option value="3">HR Intern</option>
+            <option value="4">Graphic Design Intern</option>
+            <option value="5">Finance Intern</option>
+            <option value="6">Data Analyst Intern</option>
+          </select>
+        </label>
+      </div>
+
+      <section class="panel applicants" id="applications" aria-label="Applications for this internship">
+        <div class="tools">
+          <div class="status-tabs" role="group" aria-label="Filter by application status">
+            <button type="button" aria-pressed="true" data-status="All">All <span>10</span></button>
+            <button type="button" aria-pressed="false" data-status="Pending">Pending <span>3</span></button>
+            <button type="button" aria-pressed="false" data-status="Accepted">Accepted <span>3</span></button>
+            <button type="button" aria-pressed="false" data-status="Rejected">Rejected <span>3</span></button>
+            <button type="button" aria-pressed="false" data-status="Withdrawn">Withdrawn <span>1</span></button>
+          </div>
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#search"></use></svg>
+            <input id="query" type="search" placeholder="Search by name" aria-label="Search by name">
+          </label>
+        </div>
+        <table aria-label="Applicants, newest first">
+          <thead>
+            <tr><th scope="col">Applicant</th><th scope="col">Applied on</th><th scope="col">Status</th><th scope="col">Application</th></tr>
+          </thead>
+          <tbody id="results">
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">EM</span><span class="person">Eleni Markou</span></th>
+              <td class="applied">Dec 15, 2026</td>
+              <td class="state"><span class="badge pending">Pending</span></td>
+              <td><a class="details" href="/company/applications/1/" aria-label="View application from Eleni Markou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">NL</span><span class="person">Nikos Laskaris</span></th>
+              <td class="applied">Dec 12, 2026</td>
+              <td class="state"><span class="badge rejected">Rejected</span></td>
+              <td><a class="details" href="/company/applications/4/" aria-label="View application from Nikos Laskaris">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">SA</span><span class="person">Sofia Antoniou</span></th>
+              <td class="applied">Dec 11, 2026</td>
+              <td class="state"><span class="badge pending">Pending</span></td>
+              <td><a class="details" href="/company/applications/5/" aria-label="View application from Sofia Antoniou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">AP</span><span class="person">Andreas Papas</span></th>
+              <td class="applied">Dec 8, 2026</td>
+              <td class="state"><span class="badge accepted">Accepted</span></td>
+              <td><a class="details" href="/company/applications/8/" aria-label="View application from Andreas Papas">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">DM</span><span class="person">Dimitra Manou</span></th>
+              <td class="applied">Dec 7, 2026</td>
+              <td class="state"><span class="badge withdrawn">Withdrawn</span></td>
+              <td><a class="details" href="/company/applications/10/" aria-label="View application from Dimitra Manou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">IG</span><span class="person">Irini Giannou</span></th>
+              <td class="applied">Dec 5, 2026</td>
+              <td class="state"><span class="badge pending">Pending</span></td>
+              <td><a class="details" href="/company/applications/12/" aria-label="View application from Irini Giannou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">PN</span><span class="person">Panagiotis Nikolaou</span></th>
+              <td class="applied">Dec 2, 2026</td>
+              <td class="state"><span class="badge rejected">Rejected</span></td>
+              <td><a class="details" href="/company/applications/16/" aria-label="View application from Panagiotis Nikolaou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">LG</span><span class="person">Lydia Georgiou</span></th>
+              <td class="applied">Nov 30, 2026</td>
+              <td class="state"><span class="badge accepted">Accepted</span></td>
+              <td><a class="details" href="/company/applications/18/" aria-label="View application from Lydia Georgiou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">SM</span><span class="person">Stefanos Michou</span></th>
+              <td class="applied">Nov 27, 2026</td>
+              <td class="state"><span class="badge rejected">Rejected</span></td>
+              <td><a class="details" href="/company/applications/21/" aria-label="View application from Stefanos Michou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">AS</span><span class="person">Alexandra Sotiropoulou</span></th>
+              <td class="applied">Nov 24, 2026</td>
+              <td class="state"><span class="badge accepted">Accepted</span></td>
+              <td><a class="details" href="/company/applications/23/" aria-label="View application from Alexandra Sotiropoulou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#users"></use></svg>
+          <h2 id="empty-heading">No matching applicants</h2>
+          <p id="empty-note">Try another name or status.</p>
+          <button type="button" id="clear" class="button">Clear filters</button>
+        </div>
+        <p id="total" role="status">10 of 10 applications</p>
+      </section>
+      <a class="back" href="/company/internships/">← Back to My Internships</a>
+      <noscript>Static preview of example 1. Enable JavaScript for other examples and controls.</noscript>
+    </main>
+  </div>
+
+  <!-- Native HTML templates contain the other fictional examples.
+       The first example above is visible even without JavaScript. -->
+  <template id="example-2">
+      <div class="welcome">
+        <div>
+          <h1>Applicants</h1>
+          <p id="summary">Thessaloniki · Remote · 2 pending</p>
+        </div>
+        <label class="picker">Internship
+          <select id="posting">
+            <option value="1">Digital Marketing Intern</option>
+            <option value="2" selected>Web Developer Intern</option>
+            <option value="3">HR Intern</option>
+            <option value="4">Graphic Design Intern</option>
+            <option value="5">Finance Intern</option>
+            <option value="6">Data Analyst Intern</option>
+          </select>
+        </label>
+      </div>
+
+      <section class="panel applicants" id="applications" aria-label="Applications for this internship">
+        <div class="tools">
+          <div class="status-tabs" role="group" aria-label="Filter by application status">
+            <button type="button" aria-pressed="true" data-status="All">All <span>6</span></button>
+            <button type="button" aria-pressed="false" data-status="Pending">Pending <span>2</span></button>
+            <button type="button" aria-pressed="false" data-status="Accepted">Accepted <span>2</span></button>
+            <button type="button" aria-pressed="false" data-status="Rejected">Rejected <span>1</span></button>
+            <button type="button" aria-pressed="false" data-status="Withdrawn">Withdrawn <span>1</span></button>
+          </div>
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#search"></use></svg>
+            <input id="query" type="search" placeholder="Search by name" aria-label="Search by name">
+          </label>
+        </div>
+        <table aria-label="Applicants, newest first">
+          <thead>
+            <tr><th scope="col">Applicant</th><th scope="col">Applied on</th><th scope="col">Status</th><th scope="col">Application</th></tr>
+          </thead>
+          <tbody id="results">
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">GP</span><span class="person">Giorgos Papadopoulos</span></th>
+              <td class="applied">Dec 14, 2026</td>
+              <td class="state"><span class="badge pending">Pending</span></td>
+              <td><a class="details" href="/company/applications/2/" aria-label="View application from Giorgos Papadopoulos">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">PK</span><span class="person">Petros Karalis</span></th>
+              <td class="applied">Dec 10, 2026</td>
+              <td class="state"><span class="badge accepted">Accepted</span></td>
+              <td><a class="details" href="/company/applications/6/" aria-label="View application from Petros Karalis">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">SA</span><span class="person">Stavros Alexiou</span></th>
+              <td class="applied">Dec 6, 2026</td>
+              <td class="state"><span class="badge rejected">Rejected</span></td>
+              <td><a class="details" href="/company/applications/11/" aria-label="View application from Stavros Alexiou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">CR</span><span class="person">Chloe Ralli</span></th>
+              <td class="applied">Dec 4, 2026</td>
+              <td class="state"><span class="badge pending">Pending</span></td>
+              <td><a class="details" href="/company/applications/13/" aria-label="View application from Chloe Ralli">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">VR</span><span class="person">Vasiliki Rizou</span></th>
+              <td class="applied">Dec 1, 2026</td>
+              <td class="state"><span class="badge withdrawn">Withdrawn</span></td>
+              <td><a class="details" href="/company/applications/17/" aria-label="View application from Vasiliki Rizou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">DV</span><span class="person">Daphne Vasileiou</span></th>
+              <td class="applied">Nov 28, 2026</td>
+              <td class="state"><span class="badge accepted">Accepted</span></td>
+              <td><a class="details" href="/company/applications/20/" aria-label="View application from Daphne Vasileiou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#users"></use></svg>
+          <h2 id="empty-heading">No matching applicants</h2>
+          <p id="empty-note">Try another name or status.</p>
+          <button type="button" id="clear" class="button">Clear filters</button>
+        </div>
+        <p id="total" role="status">6 of 6 applications</p>
+      </section>
+      <a class="back" href="/company/internships/">← Back to My Internships</a>
+  </template>
+
+  <template id="example-3">
+      <div class="welcome">
+        <div>
+          <h1>Applicants</h1>
+          <p id="summary">Athens · On-site · 1 pending</p>
+        </div>
+        <label class="picker">Internship
+          <select id="posting">
+            <option value="1">Digital Marketing Intern</option>
+            <option value="2">Web Developer Intern</option>
+            <option value="3" selected>HR Intern</option>
+            <option value="4">Graphic Design Intern</option>
+            <option value="5">Finance Intern</option>
+            <option value="6">Data Analyst Intern</option>
+          </select>
+        </label>
+      </div>
+
+      <section class="panel applicants" id="applications" aria-label="Applications for this internship">
+        <div class="tools">
+          <div class="status-tabs" role="group" aria-label="Filter by application status">
+            <button type="button" aria-pressed="true" data-status="All">All <span>4</span></button>
+            <button type="button" aria-pressed="false" data-status="Pending">Pending <span>1</span></button>
+            <button type="button" aria-pressed="false" data-status="Accepted">Accepted <span>1</span></button>
+            <button type="button" aria-pressed="false" data-status="Rejected">Rejected <span>1</span></button>
+            <button type="button" aria-pressed="false" data-status="Withdrawn">Withdrawn <span>1</span></button>
+          </div>
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#search"></use></svg>
+            <input id="query" type="search" placeholder="Search by name" aria-label="Search by name">
+          </label>
+        </div>
+        <table aria-label="Applicants, newest first">
+          <thead>
+            <tr><th scope="col">Applicant</th><th scope="col">Applied on</th><th scope="col">Status</th><th scope="col">Application</th></tr>
+          </thead>
+          <tbody id="results">
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">KI</span><span class="person">Katerina Ioannou</span></th>
+              <td class="applied">Dec 13, 2026</td>
+              <td class="state"><span class="badge accepted">Accepted</span></td>
+              <td><a class="details" href="/company/applications/3/" aria-label="View application from Katerina Ioannou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">MP</span><span class="person">Maria Petrou</span></th>
+              <td class="applied">Dec 9, 2026</td>
+              <td class="state"><span class="badge pending">Pending</span></td>
+              <td><a class="details" href="/company/applications/7/" aria-label="View application from Maria Petrou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">AT</span><span class="person">Alexis Theodorou</span></th>
+              <td class="applied">Dec 3, 2026</td>
+              <td class="state"><span class="badge rejected">Rejected</span></td>
+              <td><a class="details" href="/company/applications/14/" aria-label="View application from Alexis Theodorou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">CV</span><span class="person">Christos Vrettos</span></th>
+              <td class="applied">Nov 29, 2026</td>
+              <td class="state"><span class="badge withdrawn">Withdrawn</span></td>
+              <td><a class="details" href="/company/applications/19/" aria-label="View application from Christos Vrettos">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#users"></use></svg>
+          <h2 id="empty-heading">No matching applicants</h2>
+          <p id="empty-note">Try another name or status.</p>
+          <button type="button" id="clear" class="button">Clear filters</button>
+        </div>
+        <p id="total" role="status">4 of 4 applications</p>
+      </section>
+      <a class="back" href="/company/internships/">← Back to My Internships</a>
+  </template>
+
+  <template id="example-4">
+      <div class="welcome">
+        <div>
+          <h1>Applicants</h1>
+          <p id="summary">Athens · Hybrid · 1 pending</p>
+        </div>
+        <label class="picker">Internship
+          <select id="posting">
+            <option value="1">Digital Marketing Intern</option>
+            <option value="2">Web Developer Intern</option>
+            <option value="3">HR Intern</option>
+            <option value="4" selected>Graphic Design Intern</option>
+            <option value="5">Finance Intern</option>
+            <option value="6">Data Analyst Intern</option>
+          </select>
+        </label>
+      </div>
+
+      <section class="panel applicants" id="applications" aria-label="Applications for this internship">
+        <div class="tools">
+          <div class="status-tabs" role="group" aria-label="Filter by application status">
+            <button type="button" aria-pressed="true" data-status="All">All <span>2</span></button>
+            <button type="button" aria-pressed="false" data-status="Pending">Pending <span>1</span></button>
+            <button type="button" aria-pressed="false" data-status="Accepted">Accepted <span>1</span></button>
+            <button type="button" aria-pressed="false" data-status="Rejected">Rejected <span>0</span></button>
+            <button type="button" aria-pressed="false" data-status="Withdrawn">Withdrawn <span>0</span></button>
+          </div>
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#search"></use></svg>
+            <input id="query" type="search" placeholder="Search by name" aria-label="Search by name">
+          </label>
+        </div>
+        <table aria-label="Applicants, newest first">
+          <thead>
+            <tr><th scope="col">Applicant</th><th scope="col">Applied on</th><th scope="col">Status</th><th scope="col">Application</th></tr>
+          </thead>
+          <tbody id="results">
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">AK</span><span class="person">Anna Kritikou</span></th>
+              <td class="applied">Dec 8, 2026</td>
+              <td class="state"><span class="badge pending">Pending</span></td>
+              <td><a class="details" href="/company/applications/9/" aria-label="View application from Anna Kritikou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">IP</span><span class="person">Iris Pappa</span></th>
+              <td class="applied">Dec 3, 2026</td>
+              <td class="state"><span class="badge accepted">Accepted</span></td>
+              <td><a class="details" href="/company/applications/15/" aria-label="View application from Iris Pappa">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#users"></use></svg>
+          <h2 id="empty-heading">No matching applicants</h2>
+          <p id="empty-note">Try another name or status.</p>
+          <button type="button" id="clear" class="button">Clear filters</button>
+        </div>
+        <p id="total" role="status">2 of 2 applications</p>
+      </section>
+      <a class="back" href="/company/internships/">← Back to My Internships</a>
+  </template>
+
+  <template id="example-5">
+      <div class="welcome">
+        <div>
+          <h1>Applicants</h1>
+          <p id="summary">Piraeus · On-site · 0 pending</p>
+        </div>
+        <label class="picker">Internship
+          <select id="posting">
+            <option value="1">Digital Marketing Intern</option>
+            <option value="2">Web Developer Intern</option>
+            <option value="3">HR Intern</option>
+            <option value="4">Graphic Design Intern</option>
+            <option value="5" selected>Finance Intern</option>
+            <option value="6">Data Analyst Intern</option>
+          </select>
+        </label>
+      </div>
+
+      <section class="panel applicants" id="applications" aria-label="Applications for this internship">
+        <div class="tools" hidden>
+          <div class="status-tabs" role="group" aria-label="Filter by application status">
+            <button type="button" aria-pressed="true" data-status="All">All <span>0</span></button>
+            <button type="button" aria-pressed="false" data-status="Pending">Pending <span>0</span></button>
+            <button type="button" aria-pressed="false" data-status="Accepted">Accepted <span>0</span></button>
+            <button type="button" aria-pressed="false" data-status="Rejected">Rejected <span>0</span></button>
+            <button type="button" aria-pressed="false" data-status="Withdrawn">Withdrawn <span>0</span></button>
+          </div>
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#search"></use></svg>
+            <input id="query" type="search" placeholder="Search by name" aria-label="Search by name">
+          </label>
+        </div>
+        <table aria-label="Applicants, newest first" hidden>
+          <thead>
+            <tr><th scope="col">Applicant</th><th scope="col">Applied on</th><th scope="col">Status</th><th scope="col">Application</th></tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+        <div class="empty">
+          <svg class="icon" aria-hidden="true"><use href="#users"></use></svg>
+          <h2 id="empty-heading">No applications yet</h2>
+          <p id="empty-note">Applications for this position will appear here.</p>
+          <button type="button" id="clear" class="button" hidden>Clear filters</button>
+        </div>
+        <p id="total" role="status">0 of 0 applications</p>
+      </section>
+      <a class="back" href="/company/internships/">← Back to My Internships</a>
+  </template>
+
+  <template id="example-6">
+      <div class="welcome">
+        <div>
+          <h1>Applicants</h1>
+          <p id="summary">Athens · Remote · 0 pending</p>
+        </div>
+        <label class="picker">Internship
+          <select id="posting">
+            <option value="1">Digital Marketing Intern</option>
+            <option value="2">Web Developer Intern</option>
+            <option value="3">HR Intern</option>
+            <option value="4">Graphic Design Intern</option>
+            <option value="5">Finance Intern</option>
+            <option value="6" selected>Data Analyst Intern</option>
+          </select>
+        </label>
+      </div>
+
+      <section class="panel applicants" id="applications" aria-label="Applications for this internship">
+        <div class="tools">
+          <div class="status-tabs" role="group" aria-label="Filter by application status">
+            <button type="button" aria-pressed="true" data-status="All">All <span>2</span></button>
+            <button type="button" aria-pressed="false" data-status="Pending">Pending <span>0</span></button>
+            <button type="button" aria-pressed="false" data-status="Accepted">Accepted <span>1</span></button>
+            <button type="button" aria-pressed="false" data-status="Rejected">Rejected <span>1</span></button>
+            <button type="button" aria-pressed="false" data-status="Withdrawn">Withdrawn <span>0</span></button>
+          </div>
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#search"></use></svg>
+            <input id="query" type="search" placeholder="Search by name" aria-label="Search by name">
+          </label>
+        </div>
+        <table aria-label="Applicants, newest first">
+          <thead>
+            <tr><th scope="col">Applicant</th><th scope="col">Applied on</th><th scope="col">Status</th><th scope="col">Application</th></tr>
+          </thead>
+          <tbody id="results">
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">ZK</span><span class="person">Zoe Konstantinou</span></th>
+              <td class="applied">Nov 26, 2026</td>
+              <td class="state"><span class="badge accepted">Accepted</span></td>
+              <td><a class="details" href="/company/applications/22/" aria-label="View application from Zoe Konstantinou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="avatar" aria-hidden="true">LD</span><span class="person">Leonidas Dimitriou</span></th>
+              <td class="applied">Nov 23, 2026</td>
+              <td class="state"><span class="badge rejected">Rejected</span></td>
+              <td><a class="details" href="/company/applications/24/" aria-label="View application from Leonidas Dimitriou">View details <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#users"></use></svg>
+          <h2 id="empty-heading">No matching applicants</h2>
+          <p id="empty-note">Try another name or status.</p>
+          <button type="button" id="clear" class="button">Clear filters</button>
+        </div>
+        <p id="total" role="status">2 of 2 applications</p>
+      </section>
+      <a class="back" href="/company/internships/">← Back to My Internships</a>
+  </template>
+
+  <template id="example-missing">
+      <div class="welcome">
+        <div>
+          <h1>Applicants</h1>
+          <p id="summary">Posting unavailable. Select another internship.</p>
+        </div>
+        <label class="picker">Internship
+          <select id="posting">
+            <option value="1">Digital Marketing Intern</option>
+            <option value="2">Web Developer Intern</option>
+            <option value="3">HR Intern</option>
+            <option value="4">Graphic Design Intern</option>
+            <option value="5">Finance Intern</option>
+            <option value="6">Data Analyst Intern</option>
+          </select>
         </label>
       </div>
 
@@ -79,7 +533,7 @@
             <button type="button" aria-pressed="false" data-status="Withdrawn">Withdrawn <span></span></button>
           </div>
           <label class="search">
-            <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#search"></use></svg>
             <input id="query" type="search" placeholder="Search by name" aria-label="Search by name">
           </label>
         </div>
@@ -90,7 +544,7 @@
           <tbody id="results"></tbody>
         </table>
         <div class="empty" hidden>
-          <svg class="icon" aria-hidden="true"><use href="#users"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#users"></use></svg>
           <h2 id="empty-heading">No matching applicants</h2>
           <p id="empty-note">Try another name or status.</p>
           <button type="button" id="clear" class="button">Clear filters</button>
@@ -98,104 +552,18 @@
         <p id="total" role="status"></p>
       </section>
       <a class="back" href="/company/internships/">← Back to My Internships</a>
-      <noscript>Enable JavaScript to view the sample applications.</noscript>
-    </main>
-  </div>
-
-  <template id="applicant-row">
-    <tr>
-      <th scope="row"><span class="avatar" aria-hidden="true"></span><span class="person"></span></th>
-      <td class="applied"></td>
-      <td class="state"><span class="badge"></span></td>
-      <td><a class="details">View details <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a></td>
-    </tr>
   </template>
-  <script src="/static/internships/js/sample_applications.js"></script>
+
   <script>
-    // The URL contains the posting ID. Each row links to a separate application ID.
+    // Select prewritten HTML by the numeric ID in the existing Django URL.
     const match = location.pathname.match(/internships\/(\d+)\/applicants\/?$/);
-    const postingId = match ? Number(match[1]) : 0;
-    const job = postings[postingId];
-    const picker = document.getElementById('posting');
-    const summary = document.getElementById('summary');
-    const candidates = applications.filter(item => item.posting === postingId);
-    const tabs = document.querySelectorAll('[data-status]');
-    const query = document.getElementById('query');
-    const results = document.getElementById('results');
-    const empty = document.querySelector('.empty');
-    const clear = document.getElementById('clear');
-    let statusFilter = 'All';
-
-    for (const [id, item] of Object.entries(postings)) {
-      picker.add(new Option(item.title, id));
-    }
-    picker.value = String(postingId);
-    picker.addEventListener('change', () => {
-      location.href = '/company/internships/' + picker.value + '/applicants/';
-    });
-    window.addEventListener('pageshow', () => {
-      picker.value = String(postingId);
-      if (job) showResults();
-    });
-
-    if (job) {
-      document.getElementById('applications').hidden = false;
-      const pending = candidates.filter(item => item.status === 'Pending').length;
-      summary.textContent = [job.city, job.mode, pending + ' pending'].join(' · ');
-      if (!candidates.length) {
-        document.querySelector('.tools').hidden = true;
-        clear.hidden = true;
-        document.getElementById('empty-heading').textContent = 'No applications yet';
-        document.getElementById('empty-note').textContent = 'Applications for this position will appear here.';
-      }
-      for (const tab of tabs) {
-        const status = tab.dataset.status;
-        tab.querySelector('span').textContent = candidates.filter(item =>
-          status === 'All' || item.status === status).length;
-        tab.addEventListener('click', () => {
-          statusFilter = status;
-          showResults();
-        });
-      }
-      query.addEventListener('input', showResults);
-      clear.addEventListener('click', () => {
-        statusFilter = 'All';
-        query.value = '';
-        showResults();
-        query.focus();
-      });
-      showResults();
-    } else {
-      summary.textContent = 'Posting unavailable. Select another internship.';
-    }
-
-    function showResults() {
-      const term = query.value.trim().toLowerCase();
-      const matches = candidates.filter(item =>
-        (statusFilter === 'All' || item.status === statusFilter) &&
-        item.name.toLowerCase().includes(term));
-      for (const tab of tabs) {
-        tab.setAttribute('aria-pressed', String(tab.dataset.status === statusFilter));
-      }
-      results.replaceChildren();
-      for (const item of matches) {
-        const row = document.getElementById('applicant-row').content.cloneNode(true);
-        row.querySelector('.avatar').textContent = item.name.split(' ').map(word => word[0]).join('');
-        row.querySelector('.person').textContent = item.name;
-        row.querySelector('.applied').textContent = item.date;
-        const badge = row.querySelector('.badge');
-        badge.textContent = item.status;
-        badge.classList.add(item.status.toLowerCase());
-        const link = row.querySelector('.details');
-        link.href = '/company/applications/' + item.id + '/';
-        link.setAttribute('aria-label', 'View application from ' + item.name);
-        results.append(row);
-      }
-      document.querySelector('table').hidden = !matches.length;
-      empty.hidden = matches.length > 0;
-      document.getElementById('total').textContent = matches.length + ' of ' +
-        candidates.length + ' applications';
+    const exampleId = match ? Number(match[1]) : 0;
+    if (exampleId !== 1) {
+      const example = document.getElementById('example-' + exampleId)
+        || document.getElementById('example-missing');
+      document.querySelector('main').replaceChildren(example.content.cloneNode(true));
     }
   </script>
+  <script src="/static/internships/js/sample_applications.js"></script>
 </body>
 </html>

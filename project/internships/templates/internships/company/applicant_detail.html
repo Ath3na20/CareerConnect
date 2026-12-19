@@ -55,65 +55,197 @@
       <nav aria-label="Company">
         <a href="/company/dashboard/"><svg class="icon" aria-hidden="true"><use href="#home"/></svg> Dashboard</a>
         <a href="/company/internships/"><svg class="icon" aria-hidden="true"><use href="#case"/></svg> My Internships</a>
-        <a class="selected" id="nav-applicants" href="/company/internships/" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#users"/></svg> Applicants</a>
+        <a class="selected" id="nav-applicants" href="/company/internships/1/applicants/" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#users"/></svg> Applicants</a>
         <a href="/company/profile/"><svg class="icon" aria-hidden="true"><use href="#building"/></svg> Company Profile</a>
       </nav>
     </aside>
 
     <main class="application-page">
-      <a class="back" id="back-link" href="/company/internships/">
-        <svg class="icon" aria-hidden="true"><use href="#back"/></svg><span>Back to My Internships</span>
+      <a class="back" id="back-link" href="/company/internships/1/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
       </a>
-      <p id="unavailable">This application is unavailable.</p>
+      <p id="unavailable" hidden>This application is unavailable.</p>
 
-      <article id="application" hidden>
+      <article id="application">
         <header class="panel applicant-card">
           <div class="person">
-            <span class="avatar" id="initials" aria-hidden="true"></span>
+            <span class="avatar" id="initials" aria-hidden="true">EM</span>
             <div>
-              <h1 id="name"></h1>
-              <p id="email"></p>
+              <h1 id="name">Eleni Markou</h1>
+              <p id="email">eleni.markou@example.com</p>
             </div>
           </div>
-          <span class="badge" id="status"></span>
+          <span class="badge pending" id="status">Pending</span>
           <div class="job-info">
-            <svg class="icon" aria-hidden="true"><use href="#case"/></svg>
-            <strong id="position"></strong>
-            <span id="applied"></span>
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Digital Marketing Intern</strong>
+            <span id="applied">Applied Dec 15, 2026</span>
           </div>
         </header>
 
         <div class="column">
           <section class="panel">
-            <h2><svg class="icon" aria-hidden="true"><use href="#education"/></svg>Academic background</h2>
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
             <dl>
-              <dt>University</dt><dd id="university"></dd>
-              <dt>Department</dt><dd id="degree"></dd>
-              <dt>Year of study</dt><dd id="year"></dd>
+              <dt>University</dt><dd id="university">Athens University of Economics and Business</dd>
+              <dt>Department</dt><dd id="degree">Marketing and Communication</dd>
+              <dt>Year of study</dt><dd id="year">Year 3</dd>
             </dl>
-            <div id="skills" aria-label="Skills"></div>
+            <div id="skills" aria-label="Skills"><span>Copywriting</span><span>Canva</span><span>Excel</span></div>
           </section>
           <section class="panel">
-            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"/></svg>Message from the applicant</h2>
-            <p id="message"></p>
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I planned a month of posts for our student society and compared link clicks across three formats. I would love to learn how Bloom Studio turns those insights into a campaign for a client.</p>
           </section>
         </div>
 
         <div class="column">
           <section class="panel">
-            <h2><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Attached CV</h2>
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
             <div class="document">
               <strong>PDF</strong>
-              <div><b id="filename"></b><small>1 page · Sample CV</small></div>
+              <div><b id="filename">Eleni_Markou_CV.pdf</b><small>1 page · Sample CV</small></div>
             </div>
             <div class="file-actions">
-              <a id="open" class="button outline" target="_blank" rel="noopener">View PDF ↗</a>
-              <a id="download" class="button outline" download>Download</a>
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-1.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Eleni_Markou_CV.pdf" href="/static/internships/demo_cvs/application-1.pdf">Download</a>
             </div>
           </section>
           <section class="panel decision">
             <h2>Application decision</h2>
-            <p id="notice" role="status"></p>
+            <p id="notice" role="status">Review the application and CV before making a decision.</p>
+            <div id="choices">
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+      <noscript>Static preview of example 1. Enable JavaScript for other examples and controls.</noscript>
+    </main>
+  </div>
+
+  <!-- Native HTML templates contain the other fictional examples.
+       The first example above is visible even without JavaScript. -->
+  <template id="example-2">
+      <a class="back" id="back-link" href="/company/internships/2/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">GP</span>
+            <div>
+              <h1 id="name">Giorgos Papadopoulos</h1>
+              <p id="email">giorgos.papadopoulos@example.com</p>
+            </div>
+          </div>
+          <span class="badge pending" id="status">Pending</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Web Developer Intern</strong>
+            <span id="applied">Applied Dec 14, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">Aristotle University of Thessaloniki</dd>
+              <dt>Department</dt><dd id="degree">Informatics</dd>
+              <dt>Year of study</dt><dd id="year">Year 3</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I built an events calendar with keyboard navigation and a mobile layout for a student club. I want to work with your developers on accessibility testing and code reviews.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Giorgos_Papadopoulos_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-2.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Giorgos_Papadopoulos_CV.pdf" href="/static/internships/demo_cvs/application-2.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">Review the application and CV before making a decision.</p>
+            <div id="choices">
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-3">
+      <a class="back" id="back-link" href="/company/internships/3/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">KI</span>
+            <div>
+              <h1 id="name">Katerina Ioannou</h1>
+              <p id="email">katerina.ioannou@example.com</p>
+            </div>
+          </div>
+          <span class="badge accepted" id="status">Accepted</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">HR Intern</strong>
+            <span id="applied">Applied Dec 13, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Piraeus</dd>
+              <dt>Department</dt><dd id="degree">Business Administration</dd>
+              <dt>Year of study</dt><dd id="year">Year 3</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Mentoring</span><span>Excel</span><span>Survey design</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I paired new students with mentors and collected feedback on the first week of classes. I would like to bring that experience to your onboarding team.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Katerina_Ioannou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-3.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Katerina_Ioannou_CV.pdf" href="/static/internships/demo_cvs/application-3.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been accepted.</p>
             <div id="choices" hidden>
               <button id="accept" type="button" class="button">Accept application</button>
               <button id="reject" type="button" class="button outline">Reject application</button>
@@ -122,74 +254,1369 @@
           </section>
         </div>
       </article>
-    </main>
-  </div>
+  </template>
 
-  <!-- Static mockup. All profiles and demo CVs are fictional. -->
-  <script src="/static/internships/js/sample_applications.js"></script>
-  <script src="/static/internships/js/sample_profiles.js"></script>
+  <template id="example-4">
+      <a class="back" id="back-link" href="/company/internships/1/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">NL</span>
+            <div>
+              <h1 id="name">Nikos Laskaris</h1>
+              <p id="email">nikos.laskaris@example.com</p>
+            </div>
+          </div>
+          <span class="badge rejected" id="status">Rejected</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Digital Marketing Intern</strong>
+            <span id="applied">Applied Dec 12, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Piraeus</dd>
+              <dt>Department</dt><dd id="degree">Business Administration</dd>
+              <dt>Year of study</dt><dd id="year">Year 4</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Email marketing</span><span>Analytics</span><span>Editing</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I tested subject lines for our department newsletter and tracked which stories students read. I am interested in how your team develops a voice for each brand.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Nikos_Laskaris_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-4.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Nikos_Laskaris_CV.pdf" href="/static/internships/demo_cvs/application-4.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been rejected.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-5">
+      <a class="back" id="back-link" href="/company/internships/1/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">SA</span>
+            <div>
+              <h1 id="name">Sofia Antoniou</h1>
+              <p id="email">sofia.antoniou@example.com</p>
+            </div>
+          </div>
+          <span class="badge pending" id="status">Pending</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Digital Marketing Intern</strong>
+            <span id="applied">Applied Dec 11, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Macedonia</dd>
+              <dt>Department</dt><dd id="degree">Business Administration</dd>
+              <dt>Year of study</dt><dd id="year">Year 3</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Social media</span><span>Canva</span><span>Interviews</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I wrote short interviews with local authors and scheduled them ahead of a campus book fair. I would like to learn how your team measures engagement beyond likes.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Sofia_Antoniou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-5.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Sofia_Antoniou_CV.pdf" href="/static/internships/demo_cvs/application-5.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">Review the application and CV before making a decision.</p>
+            <div id="choices">
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-6">
+      <a class="back" id="back-link" href="/company/internships/2/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">PK</span>
+            <div>
+              <h1 id="name">Petros Karalis</h1>
+              <p id="email">petros.karalis@example.com</p>
+            </div>
+          </div>
+          <span class="badge accepted" id="status">Accepted</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Web Developer Intern</strong>
+            <span id="applied">Applied Dec 10, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Macedonia</dd>
+              <dt>Department</dt><dd id="degree">Applied Informatics</dd>
+              <dt>Year of study</dt><dd id="year">Year 4</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>CSS</span><span>Git</span><span>JavaScript</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I created reusable interface components and tested them on phones and laptops. I want to learn how your team maintains a shared component library.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Petros_Karalis_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-6.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Petros_Karalis_CV.pdf" href="/static/internships/demo_cvs/application-6.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been accepted.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-7">
+      <a class="back" id="back-link" href="/company/internships/3/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">MP</span>
+            <div>
+              <h1 id="name">Maria Petrou</h1>
+              <p id="email">maria.petrou@example.com</p>
+            </div>
+          </div>
+          <span class="badge pending" id="status">Pending</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">HR Intern</strong>
+            <span id="applied">Applied Dec 9, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">Panteion University</dd>
+              <dt>Department</dt><dd id="degree">Psychology</dd>
+              <dt>Year of study</dt><dd id="year">Year 4</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Scheduling</span><span>Communication</span><span>Excel</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I organised shifts for a student festival and kept volunteers informed as assignments changed. I hope to learn how your team coordinates interviews across departments.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Maria_Petrou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-7.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Maria_Petrou_CV.pdf" href="/static/internships/demo_cvs/application-7.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">Review the application and CV before making a decision.</p>
+            <div id="choices">
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-8">
+      <a class="back" id="back-link" href="/company/internships/1/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">AP</span>
+            <div>
+              <h1 id="name">Andreas Papas</h1>
+              <p id="email">andreas.papas@example.com</p>
+            </div>
+          </div>
+          <span class="badge accepted" id="status">Accepted</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Digital Marketing Intern</strong>
+            <span id="applied">Applied Dec 8, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">Athens University of Economics and Business</dd>
+              <dt>Department</dt><dd id="degree">Marketing and Communication</dd>
+              <dt>Year of study</dt><dd id="year">Year 4</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Market research</span><span>Surveys</span><span>Excel</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I helped a neighbourhood bakery survey customers and identify the products they wanted to see online. I would enjoy working on your small business campaigns.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Andreas_Papas_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-8.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Andreas_Papas_CV.pdf" href="/static/internships/demo_cvs/application-8.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been accepted.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-9">
+      <a class="back" id="back-link" href="/company/internships/4/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">AK</span>
+            <div>
+              <h1 id="name">Anna Kritikou</h1>
+              <p id="email">anna.kritikou@example.com</p>
+            </div>
+          </div>
+          <span class="badge pending" id="status">Pending</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Graphic Design Intern</strong>
+            <span id="applied">Applied Dec 8, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of West Attica</dd>
+              <dt>Department</dt><dd id="degree">Graphic Design and Visual Communication</dd>
+              <dt>Year of study</dt><dd id="year">Year 3</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Figma</span><span>Illustrator</span><span>Typography</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I designed posters, tickets and digital banners for our student film festival. I would like to develop visual identities with guidance from your design team.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Anna_Kritikou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-9.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Anna_Kritikou_CV.pdf" href="/static/internships/demo_cvs/application-9.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">Review the application and CV before making a decision.</p>
+            <div id="choices">
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-10">
+      <a class="back" id="back-link" href="/company/internships/1/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">DM</span>
+            <div>
+              <h1 id="name">Dimitra Manou</h1>
+              <p id="email">dimitra.manou@example.com</p>
+            </div>
+          </div>
+          <span class="badge withdrawn" id="status">Withdrawn</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Digital Marketing Intern</strong>
+            <span id="applied">Applied Dec 7, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Piraeus</dd>
+              <dt>Department</dt><dd id="degree">Business Administration</dd>
+              <dt>Year of study</dt><dd id="year">Year 3</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Photography</span><span>Canva</span><span>Copywriting</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I planned a launch campaign using student portraits and short interviews. I would like to develop my copywriting skills in a creative agency.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Dimitra_Manou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-10.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Dimitra_Manou_CV.pdf" href="/static/internships/demo_cvs/application-10.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">The applicant withdrew this application.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-11">
+      <a class="back" id="back-link" href="/company/internships/2/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">SA</span>
+            <div>
+              <h1 id="name">Stavros Alexiou</h1>
+              <p id="email">stavros.alexiou@example.com</p>
+            </div>
+          </div>
+          <span class="badge rejected" id="status">Rejected</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Web Developer Intern</strong>
+            <span id="applied">Applied Dec 6, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Piraeus</dd>
+              <dt>Department</dt><dd id="degree">Informatics</dd>
+              <dt>Year of study</dt><dd id="year">Year 3</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>JavaScript</span><span>Git</span><span>HTML</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I developed a searchable directory with filters for opening hours and accessible study spaces. I want to learn how your team tests changes before release.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Stavros_Alexiou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-11.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Stavros_Alexiou_CV.pdf" href="/static/internships/demo_cvs/application-11.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been rejected.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-12">
+      <a class="back" id="back-link" href="/company/internships/1/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">IG</span>
+            <div>
+              <h1 id="name">Irini Giannou</h1>
+              <p id="email">irini.giannou@example.com</p>
+            </div>
+          </div>
+          <span class="badge pending" id="status">Pending</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Digital Marketing Intern</strong>
+            <span id="applied">Applied Dec 5, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Macedonia</dd>
+              <dt>Department</dt><dd id="degree">Business Administration</dd>
+              <dt>Year of study</dt><dd id="year">Year 4</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Analytics</span><span>Excel</span><span>Social media</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I built a spreadsheet to compare registrations from posters, email and social posts for a workshop. I would like to see how your team sets campaign goals with clients.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Irini_Giannou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-12.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Irini_Giannou_CV.pdf" href="/static/internships/demo_cvs/application-12.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">Review the application and CV before making a decision.</p>
+            <div id="choices">
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-13">
+      <a class="back" id="back-link" href="/company/internships/2/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">CR</span>
+            <div>
+              <h1 id="name">Chloe Ralli</h1>
+              <p id="email">chloe.ralli@example.com</p>
+            </div>
+          </div>
+          <span class="badge pending" id="status">Pending</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Web Developer Intern</strong>
+            <span id="applied">Applied Dec 4, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">Aristotle University of Thessaloniki</dd>
+              <dt>Department</dt><dd id="degree">Informatics</dd>
+              <dt>Year of study</dt><dd id="year">Year 4</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>HTML</span><span>CSS</span><span>Accessibility</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I added responsive navigation and accessible labels to a web map for new students. I would value feedback from your developers on building accessible interfaces.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Chloe_Ralli_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-13.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Chloe_Ralli_CV.pdf" href="/static/internships/demo_cvs/application-13.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">Review the application and CV before making a decision.</p>
+            <div id="choices">
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-14">
+      <a class="back" id="back-link" href="/company/internships/3/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">AT</span>
+            <div>
+              <h1 id="name">Alexis Theodorou</h1>
+              <p id="email">alexis.theodorou@example.com</p>
+            </div>
+          </div>
+          <span class="badge rejected" id="status">Rejected</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">HR Intern</strong>
+            <span id="applied">Applied Dec 3, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Piraeus</dd>
+              <dt>Department</dt><dd id="degree">Business Administration</dd>
+              <dt>Year of study</dt><dd id="year">Year 3</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Interviewing</span><span>Writing</span><span>Organisation</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I interviewed volunteer mentors and wrote a guide to their first meeting with a new student. I would like to learn how your team supports new employees.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Alexis_Theodorou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-14.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Alexis_Theodorou_CV.pdf" href="/static/internships/demo_cvs/application-14.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been rejected.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-15">
+      <a class="back" id="back-link" href="/company/internships/4/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">IP</span>
+            <div>
+              <h1 id="name">Iris Pappa</h1>
+              <p id="email">iris.pappa@example.com</p>
+            </div>
+          </div>
+          <span class="badge accepted" id="status">Accepted</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Graphic Design Intern</strong>
+            <span id="applied">Applied Dec 3, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of West Attica</dd>
+              <dt>Department</dt><dd id="degree">Graphic Design and Visual Communication</dd>
+              <dt>Year of study</dt><dd id="year">Year 4</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>InDesign</span><span>Typography</span><span>Figma</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I created page layouts and social graphics for our university magazine. I hope to refine my typography skills while working on client projects.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Iris_Pappa_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-15.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Iris_Pappa_CV.pdf" href="/static/internships/demo_cvs/application-15.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been accepted.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-16">
+      <a class="back" id="back-link" href="/company/internships/1/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">PN</span>
+            <div>
+              <h1 id="name">Panagiotis Nikolaou</h1>
+              <p id="email">panagiotis.nikolaou@example.com</p>
+            </div>
+          </div>
+          <span class="badge rejected" id="status">Rejected</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Digital Marketing Intern</strong>
+            <span id="applied">Applied Dec 2, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">Athens University of Economics and Business</dd>
+              <dt>Department</dt><dd id="degree">Marketing and Communication</dd>
+              <dt>Year of study</dt><dd id="year">Year 3</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Social media</span><span>Excel</span><span>Copywriting</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I created social posts for a student charity drive and tracked donations by referral source. I want to understand how your team selects the right channels for a campaign.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Panagiotis_Nikolaou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-16.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Panagiotis_Nikolaou_CV.pdf" href="/static/internships/demo_cvs/application-16.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been rejected.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-17">
+      <a class="back" id="back-link" href="/company/internships/2/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">VR</span>
+            <div>
+              <h1 id="name">Vasiliki Rizou</h1>
+              <p id="email">vasiliki.rizou@example.com</p>
+            </div>
+          </div>
+          <span class="badge withdrawn" id="status">Withdrawn</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Web Developer Intern</strong>
+            <span id="applied">Applied Dec 1, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Macedonia</dd>
+              <dt>Department</dt><dd id="degree">Applied Informatics</dd>
+              <dt>Year of study</dt><dd id="year">Year 3</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>JavaScript</span><span>CSS</span><span>Git</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I built a form that validates room reservations and explains errors in plain language. I would like to improve my front-end development skills with your team.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Vasiliki_Rizou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-17.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Vasiliki_Rizou_CV.pdf" href="/static/internships/demo_cvs/application-17.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">The applicant withdrew this application.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-18">
+      <a class="back" id="back-link" href="/company/internships/1/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">LG</span>
+            <div>
+              <h1 id="name">Lydia Georgiou</h1>
+              <p id="email">lydia.georgiou@example.com</p>
+            </div>
+          </div>
+          <span class="badge accepted" id="status">Accepted</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Digital Marketing Intern</strong>
+            <span id="applied">Applied Nov 30, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Piraeus</dd>
+              <dt>Department</dt><dd id="degree">Business Administration</dd>
+              <dt>Year of study</dt><dd id="year">Year 4</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Editing</span><span>Content planning</span><span>Audio</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I edited short audio clips and wrote episode summaries to promote a student podcast. I would love to help your team adapt stories for different platforms.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Lydia_Georgiou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-18.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Lydia_Georgiou_CV.pdf" href="/static/internships/demo_cvs/application-18.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been accepted.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-19">
+      <a class="back" id="back-link" href="/company/internships/3/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">CV</span>
+            <div>
+              <h1 id="name">Christos Vrettos</h1>
+              <p id="email">christos.vrettos@example.com</p>
+            </div>
+          </div>
+          <span class="badge withdrawn" id="status">Withdrawn</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">HR Intern</strong>
+            <span id="applied">Applied Nov 29, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">Panteion University</dd>
+              <dt>Department</dt><dd id="degree">Psychology</dd>
+              <dt>Year of study</dt><dd id="year">Year 4</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Organisation</span><span>Surveys</span><span>Excel</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I coordinated sign-ups for a student workshop series and summarised participant feedback. I would like to learn how your HR team plans staff training.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Christos_Vrettos_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-19.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Christos_Vrettos_CV.pdf" href="/static/internships/demo_cvs/application-19.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">The applicant withdrew this application.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-20">
+      <a class="back" id="back-link" href="/company/internships/2/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">DV</span>
+            <div>
+              <h1 id="name">Daphne Vasileiou</h1>
+              <p id="email">daphne.vasileiou@example.com</p>
+            </div>
+          </div>
+          <span class="badge accepted" id="status">Accepted</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Web Developer Intern</strong>
+            <span id="applied">Applied Nov 28, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Piraeus</dd>
+              <dt>Department</dt><dd id="degree">Informatics</dd>
+              <dt>Year of study</dt><dd id="year">Year 4</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>HTML</span><span>CSS</span><span>Performance</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I built a responsive portfolio for a design student and improved image loading on mobile. I would like to learn how designers and developers collaborate at Bloom Studio.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Daphne_Vasileiou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-20.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Daphne_Vasileiou_CV.pdf" href="/static/internships/demo_cvs/application-20.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been accepted.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-21">
+      <a class="back" id="back-link" href="/company/internships/1/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">SM</span>
+            <div>
+              <h1 id="name">Stefanos Michou</h1>
+              <p id="email">stefanos.michou@example.com</p>
+            </div>
+          </div>
+          <span class="badge rejected" id="status">Rejected</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Digital Marketing Intern</strong>
+            <span id="applied">Applied Nov 27, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Macedonia</dd>
+              <dt>Department</dt><dd id="degree">Business Administration</dd>
+              <dt>Year of study</dt><dd id="year">Year 3</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Research</span><span>Excel</span><span>Editing</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I analysed student survey responses to recommend topics for an alumni newsletter. I would like to connect audience research with creative strategy.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Stefanos_Michou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-21.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Stefanos_Michou_CV.pdf" href="/static/internships/demo_cvs/application-21.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been rejected.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-22">
+      <a class="back" id="back-link" href="/company/internships/6/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">ZK</span>
+            <div>
+              <h1 id="name">Zoe Konstantinou</h1>
+              <p id="email">zoe.konstantinou@example.com</p>
+            </div>
+          </div>
+          <span class="badge accepted" id="status">Accepted</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Data Analyst Intern</strong>
+            <span id="applied">Applied Nov 26, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">University of Piraeus</dd>
+              <dt>Department</dt><dd id="degree">Statistics and Insurance Science</dd>
+              <dt>Year of study</dt><dd id="year">Year 3</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>SQL</span><span>Excel</span><span>Data visualisation</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I cleaned campaign records and built a dashboard comparing conversion rates by channel. I want to learn how your analysts communicate results to creative teams.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Zoe_Konstantinou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-22.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Zoe_Konstantinou_CV.pdf" href="/static/internships/demo_cvs/application-22.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been accepted.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-23">
+      <a class="back" id="back-link" href="/company/internships/1/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">AS</span>
+            <div>
+              <h1 id="name">Alexandra Sotiropoulou</h1>
+              <p id="email">alexandra.sotiropoulou@example.com</p>
+            </div>
+          </div>
+          <span class="badge accepted" id="status">Accepted</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Digital Marketing Intern</strong>
+            <span id="applied">Applied Nov 24, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">Athens University of Economics and Business</dd>
+              <dt>Department</dt><dd id="degree">Marketing and Communication</dd>
+              <dt>Year of study</dt><dd id="year">Year 4</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>Video editing</span><span>Analytics</span><span>Writing</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I scripted a series of short videos for a campus theatre group and compared completion rates. I would like to help your team turn campaign ideas into engaging short videos.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Alexandra_Sotiropoulou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-23.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Alexandra_Sotiropoulou_CV.pdf" href="/static/internships/demo_cvs/application-23.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been accepted.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-24">
+      <a class="back" id="back-link" href="/company/internships/6/applicants/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to applicants</span>
+      </a>
+      <p id="unavailable" hidden>This application is unavailable.</p>
+
+      <article id="application">
+        <header class="panel applicant-card">
+          <div class="person">
+            <span class="avatar" id="initials" aria-hidden="true">LD</span>
+            <div>
+              <h1 id="name">Leonidas Dimitriou</h1>
+              <p id="email">leonidas.dimitriou@example.com</p>
+            </div>
+          </div>
+          <span class="badge rejected" id="status">Rejected</span>
+          <div class="job-info">
+            <svg class="icon" aria-hidden="true"><use href="#case"></use></svg>
+            <strong id="position">Data Analyst Intern</strong>
+            <span id="applied">Applied Nov 23, 2026</span>
+          </div>
+        </header>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#education"></use></svg>Academic background</h2>
+            <dl>
+              <dt>University</dt><dd id="university">Athens University of Economics and Business</dd>
+              <dt>Department</dt><dd id="degree">Statistics</dd>
+              <dt>Year of study</dt><dd id="year">Year 4</dd>
+            </dl>
+            <div id="skills" aria-label="Skills"><span>SQL</span><span>Python</span><span>Statistics</span></div>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#message-icon"></use></svg>Message from the applicant</h2>
+            <p id="message">I used SQL to identify attendance patterns and presented weekly summaries to event organisers. I would like to work with your team on reporting for marketing campaigns.</p>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#file"></use></svg>Attached CV</h2>
+            <div class="document">
+              <strong>PDF</strong>
+              <div><b id="filename">Leonidas_Dimitriou_CV.pdf</b><small>1 page · Sample CV</small></div>
+            </div>
+            <div class="file-actions">
+              <a id="open" class="button outline" target="_blank" rel="noopener" href="/static/internships/demo_cvs/application-24.pdf">View PDF ↗</a>
+              <a id="download" class="button outline" download="Leonidas_Dimitriou_CV.pdf" href="/static/internships/demo_cvs/application-24.pdf">Download</a>
+            </div>
+          </section>
+          <section class="panel decision">
+            <h2>Application decision</h2>
+            <p id="notice" role="status">This application has already been rejected.</p>
+            <div id="choices" hidden>
+              <button id="accept" type="button" class="button">Accept application</button>
+              <button id="reject" type="button" class="button outline">Reject application</button>
+            </div>
+            <button type="button" id="reset" hidden>Reset preview</button>
+          </section>
+        </div>
+      </article>
+  </template>
+
+  <template id="example-missing">
+      <a class="back" id="back-link" href="/company/internships/">
+        <svg class="icon" aria-hidden="true"><use href="#back"></use></svg><span>Back to My Internships</span>
+      </a>
+      <p id="unavailable">This application is unavailable.</p>
+  </template>
+
   <script>
-    const element = id => document.getElementById(id);
+    // Select prewritten HTML by the numeric ID in the existing Django URL.
     const match = location.pathname.match(/applications\/(\d+)\/?$/);
-    const application = match && applications.find(item => item.id === Number(match[1]));
-
-    if (application && profiles[application.id]) {
-      const profile = profiles[application.id];
-      const listUrl = '/company/internships/' + application.posting + '/applicants/';
-      element('nav-applicants').href = listUrl;
-      element('back-link').href = listUrl;
-      element('back-link').querySelector('span').textContent = 'Back to applicants';
-      element('initials').textContent = application.name.split(' ').map(word => word[0]).join('');
-      element('name').textContent = application.name;
-      element('email').textContent = profile.email;
-      element('position').textContent = postings[application.posting].title;
-      element('applied').textContent = 'Applied ' + application.date;
-      element('university').textContent = profile.university;
-      element('degree').textContent = profile.degree;
-      element('year').textContent = 'Year ' + profile.year;
-      element('message').textContent = profile.message;
-
-      for (const skill of profile.skills) {
-        const tag = document.createElement('span');
-        tag.textContent = skill;
-        element('skills').append(tag);
-      }
-
-      // These public sample PDFs must never be replaced with actual student documents.
-      const cv = '/static/internships/demo_cvs/application-' + application.id + '.pdf';
-      const filename = application.name.replaceAll(' ', '_') + '_CV.pdf';
-      element('filename').textContent = filename;
-      element('open').href = cv;
-      element('download').href = cv;
-      element('download').download = filename;
-
-      const messages = {
-        Pending: 'Review the application and CV before making a decision.',
-        Accepted: 'This application has already been accepted.',
-        Rejected: 'This application has already been rejected.',
-        Withdrawn: 'The applicant withdrew this application.'
-      };
-      // Decisions are previews only. No data is sent to the server.
-      function showStatus(status) {
-        const isPreview = status !== application.status;
-        element('status').className = 'badge ' + status.toLowerCase();
-        element('status').textContent = status;
-        element('notice').textContent = isPreview
-          ? 'Preview only. This decision has not been saved or sent to the applicant.'
-          : messages[status];
-        element('choices').hidden = status !== 'Pending';
-        element('reset').hidden = !isPreview;
-      }
-
-      if (application.status === 'Pending') {
-        element('accept').onclick = () => showStatus('Accepted');
-        element('reject').onclick = () => showStatus('Rejected');
-        element('reset').onclick = () => showStatus('Pending');
-      }
-      showStatus(application.status);
-      element('unavailable').hidden = true;
-      element('application').hidden = false;
+    const exampleId = match ? Number(match[1]) : 0;
+    if (exampleId !== 1) {
+      const example = document.getElementById('example-' + exampleId)
+        || document.getElementById('example-missing');
+      document.querySelector('main').replaceChildren(example.content.cloneNode(true));
     }
   </script>
+  <script src="/static/internships/js/sample_profiles.js"></script>
 </body>
 </html>
